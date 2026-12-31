@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -149,8 +149,8 @@ function openSurprise(){
  ticker=setInterval(tick,500);
 }
 
-/* India midnight: Jan 1, 2027 */
-const newYearTarget=Date.UTC(2026,11,31,18,30,0);
+/* TEMPORARY TEST: countdown ends 10 seconds after countdown screen opens */
+let newYearTarget=0;
 let countdownTimer=null;
 function updateNewYearShow(){
  const remaining=newYearTarget-Date.now();
@@ -161,20 +161,14 @@ function updateNewYearShow(){
   clearInterval(countdownTimer);
   return;
  }
- const d=Math.floor(remaining/86400000);
- const h=Math.floor(remaining%86400000/3600000);
- const m=Math.floor(remaining%3600000/60000);
- const s=Math.floor(remaining%60000/1000);
- $("bigCountdown").textContent=
-  String(d).padStart(2,"0")+"d "+
-  String(h).padStart(2,"0")+"h "+
-  String(m).padStart(2,"0")+"m "+
-  String(s).padStart(2,"0")+"s";
+ const s=Math.ceil(remaining/1000);
+ $("bigCountdown").textContent="00d 00h 00m "+String(s).padStart(2,"0")+"s";
 }
 function startNewYearShow(){
  $("newYearShow").classList.remove("hidden");
+ newYearTarget=Date.now()+10000;
  updateNewYearShow();
- countdownTimer=setInterval(updateNewYearShow,1000);
+ countdownTimer=setInterval(updateNewYearShow,200);
 }
 
 let fireworksStarted=false;
@@ -220,3 +214,4 @@ setInterval(createHeart,900);
 </script>
 </body>
 </html>
+```
