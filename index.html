@@ -11,125 +11,107 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;min-height:100%;font-family:Georgia,serif}
 body{
- background:radial-gradient(ellipse at top,#39203f 0%,#180e20 48%,#09070e 100%);
- color:#fff;overflow-x:hidden;
+ background:radial-gradient(ellipse at top,#39203f,#100914 75%);
+ color:white;overflow-x:hidden;
 }
 .hidden{display:none!important}
-button{
- border:1px solid #e9a6c8;background:linear-gradient(135deg,#f3b3d2,#c56a9b);
- color:#24101e;padding:14px 25px;border-radius:30px;
- font-size:15px;font-weight:bold;cursor:pointer;
- box-shadow:0 8px 30px #e98ab044;
-}
-button:active{transform:scale(.97)}
 .center{
  min-height:100vh;display:flex;align-items:center;justify-content:center;
- flex-direction:column;text-align:center;padding:25px;
+ flex-direction:column;text-align:center;padding:25px;gap:22px;
 }
-h1{font-size:clamp(32px,7vw,58px);color:#ffd1e6;margin-bottom:18px}
-h2{font-size:clamp(25px,5vw,39px);color:#ffd1e6;margin-bottom:20px}
-p{font-size:clamp(16px,3vw,20px);line-height:1.8;color:#f4e5ee}
-.small{font-size:14px;color:#cdb5c8;margin-top:15px}
+h1{font-size:clamp(32px,8vw,58px);color:#ffd1e6}
+h2{font-size:clamp(24px,6vw,38px);color:#ffd1e6}
+p{font-size:clamp(16px,3.5vw,20px);line-height:1.8;color:#f4e5ee}
+.small{font-size:13px;color:#d3b4c8;letter-spacing:2px}
 .glow{text-shadow:0 0 25px #ff8fc2}
-.heart{color:#ff91c4}
-#stage1,#stage2{gap:24px}
+button{
+ border:0;border-radius:30px;padding:15px 27px;
+ background:linear-gradient(135deg,#f3b3d2,#c56a9b);
+ color:#24101e;font-weight:bold;font-size:16px;cursor:pointer;
+}
 #presentation{
  position:fixed;inset:0;z-index:5;
  background:radial-gradient(ellipse at top,#39203f,#100914 75%);
  display:flex;align-items:center;justify-content:center;
- padding:25px 16px 65px;
+ padding:30px 20px;
 }
-#progressTrack{
- position:absolute;top:0;left:0;width:100%;height:4px;background:#ffffff18;
-}
-#progressBar{height:100%;width:0;background:#f3a5cb;transition:width .25s}
+#progressTrack{position:absolute;top:0;left:0;width:100%;height:4px;background:#ffffff18}
+#progressBar{height:100%;width:0;background:#f3a5cb;transition:width .4s}
 #slideArea{
- width:100%;max-width:760px;max-height:85vh;overflow-y:auto;
- text-align:center;display:flex;align-items:center;justify-content:center;
- scrollbar-width:thin;scrollbar-color:#c56a9b transparent;
+ width:100%;max-width:760px;max-height:85vh;
+ overflow-y:auto;text-align:center;
+ display:flex;align-items:center;justify-content:center;
 }
-.slide{width:100%;animation:appear .8s ease;display:flex;flex-direction:column;align-items:center;gap:18px}
-@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.slide{
+ width:100%;display:flex;flex-direction:column;align-items:center;
+ gap:19px;animation:appear .8s ease;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
 .slide p{max-width:680px}
-.slide .card{
- width:100%;padding:17px 20px;border-radius:17px;
- background:#ffffff0c;border:1px solid #ffffff1b;
- color:#f9e8f1;line-height:1.6;font-size:17px;
+.card{
+ width:100%;padding:15px 20px;border-radius:16px;
+ background:#ffffff0c;border:1px solid #ffffff20;
+ color:#f9e8f1;font-size:17px;line-height:1.6;
 }
-.slide .number{color:#f4a5cb;font-size:13px;letter-spacing:3px}
-.slideNav{
- position:absolute;bottom:13px;left:0;width:100%;
- display:flex;justify-content:center;gap:12px;align-items:center;
-}
-.slideNav button{padding:10px 19px;font-size:13px}
-#slideCounter{font-size:12px;color:#d5b6c9}
+.number{font-size:13px;letter-spacing:3px;color:#f4a5cb}
 #newYearShow{
- position:fixed;inset:0;z-index:10;display:flex;
- align-items:center;justify-content:center;text-align:center;
- flex-direction:column;padding:20px;
+ position:fixed;inset:0;z-index:10;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;padding:20px;
  background:radial-gradient(ellipse at center,#382044,#100914 75%);
  overflow:hidden;
 }
+#countdownContent,#celebration{position:relative;z-index:2}
 #bigCountdown{
- font-size:clamp(35px,10vw,75px);font-weight:bold;
- color:#ffd0e5;text-shadow:0 0 30px #ff80b8;
- margin:25px 0;letter-spacing:3px;
+ font-size:clamp(34px,9vw,70px);font-weight:bold;
+ color:#ffd0e5;text-shadow:0 0 30px #ff80b8;margin:25px 0;
 }
-#countLabel{font-size:13px;letter-spacing:4px;color:#d9b7cb}
-#coupleScene{width:min(440px,90vw);height:190px;margin:5px auto}
-#celebration{display:none;z-index:2}
-#celebration h1{font-size:clamp(38px,9vw,70px)}
-#celebration p{margin:12px auto;max-width:650px}
-#fireworks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.finalContent{position:relative;z-index:3}
-.floatHeart{
- position:fixed;bottom:-30px;color:#ff9ac7;opacity:.55;
- animation:floatUp linear forwards;pointer-events:none;z-index:0;
+#coupleScene{width:min(440px,90vw);height:190px;margin:10px auto}
+#celebration{display:none}
+#celebration h1{font-size:clamp(38px,9vw,70px);margin-bottom:15px}
+#celebration p{max-width:650px;margin:12px auto}
+#fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.heart{
+ position:fixed;bottom:-30px;color:#ff9ac7;opacity:.6;
+ animation:floatUp linear forwards;pointer-events:none;
 }
-@keyframes floatUp{
- to{transform:translateY(-110vh) rotate(360deg);opacity:0}
-}
+@keyframes floatUp{to{transform:translateY(-110vh);opacity:0}}
 @media(max-width:600px){
- #presentation{padding:25px 18px 65px}
- .slide .card{font-size:15px;padding:14px}
- .slide{gap:14px}
+ #presentation{padding:25px 17px}
+ .slide{gap:15px}
+ .card{font-size:15px;padding:13px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- OPENING -->
 <section id="stage1" class="center">
- <p class="small">A little mystery from across the miles...</p>
+ <p class="small">A LITTLE MYSTERY FROM ACROSS THE MILES...</p>
  <h1 class="glow">Hey, you... ❤️</h1>
  <p>Someone has prepared something special for you.</p>
  <button onclick="reveal()">Find out who ❤️</button>
 </section>
 
 <section id="stage2" class="center hidden">
- <p class="small">Surprise!</p>
+ <p class="small">SURPRISE!</p>
  <h1 class="glow">It's Felix! ❤️</h1>
  <p>And this little surprise is made especially for you, Lipi.</p>
  <button onclick="openSurprise()">Open your surprise 💌</button>
 </section>
 
-<!-- PRESENTATION -->
 <section id="presentation" class="hidden">
  <div id="progressTrack"><div id="progressBar"></div></div>
  <div id="slideArea"></div>
- <div class="slideNav">
-  <button onclick="previousSlide()">← Back</button>
-  <span id="slideCounter"></span>
-  <button onclick="nextSlide()">Next →</button>
- </div>
 </section>
 
-<!-- MIDNIGHT SHOW -->
 <section id="newYearShow" class="hidden">
  <canvas id="fireworks"></canvas>
 
- <div id="countdownContent" class="finalContent">
+ <div id="countdownContent">
   <p class="small">KENYA 🇰🇪 &nbsp; ♡ &nbsp; INDIA 🇮🇳</p>
   <h2 class="glow">One more year, together in spirit...</h2>
   <p>Even across the miles, we're watching the same new year arrive.</p>
@@ -143,34 +125,31 @@ p{font-size:clamp(16px,3vw,20px);line-height:1.8;color:#f4e5ee}
      </linearGradient>
     </defs>
     <rect width="440" height="190" rx="18" fill="url(#sky)"/>
-    <circle cx="350" cy="35" r="19" fill="#ffe4b9" opacity=".85"/>
-    <g fill="#fff" opacity=".8">
+    <circle cx="350" cy="35" r="19" fill="#ffe4b9"/>
+    <g fill="white" opacity=".8">
      <circle cx="45" cy="30" r="2"/><circle cx="110" cy="50" r="1.5"/>
      <circle cx="190" cy="25" r="2"/><circle cx="280" cy="65" r="1.5"/>
-     <circle cx="400" cy="85" r="2"/><circle cx="230" cy="75" r="1.5"/>
+     <circle cx="400" cy="85" r="2"/>
     </g>
     <path d="M0 155 Q100 135 220 155 T440 150 V190 H0Z" fill="#17101e"/>
-    <!-- Boy -->
     <circle cx="183" cy="115" r="14" fill="#c58b72"/>
     <path d="M169 112 Q168 92 184 96 Q199 97 198 113Z" fill="#171018"/>
     <path d="M165 133 Q183 122 201 135 L207 174 H158Z" fill="#27324c"/>
-    <!-- Girl -->
     <circle cx="229" cy="115" r="14" fill="#d59c83"/>
     <path d="M214 114 Q211 91 230 94 Q248 98 243 125 L237 131 L235 109Z" fill="#241321"/>
     <path d="M211 134 Q228 122 246 135 L253 174 H205Z" fill="#963e70"/>
-    <!-- Joined hands -->
     <path d="M199 145 Q210 152 216 145" stroke="#d59c83" stroke-width="7" fill="none" stroke-linecap="round"/>
     <path d="M0 175 H440" stroke="#9b648e" stroke-width="2"/>
     <text x="220" y="187" text-anchor="middle" fill="#f6c7df" font-size="10">Together, even from far away</text>
    </svg>
   </div>
 
-  <p id="countLabel">COUNTING DOWN TO 2027</p>
+  <p class="small">COUNTING DOWN TO 2027</p>
   <div id="bigCountdown">Loading...</div>
   <p class="small">Make a wish, Lipi. ✨</p>
  </div>
 
- <div id="celebration" class="finalContent">
+ <div id="celebration">
   <p class="small">A NEW CHAPTER BEGINS...</p>
   <h1 class="glow">HAPPY NEW YEAR! ❤️</h1>
   <h2>Happy New Year, honey!</h2>
@@ -184,75 +163,88 @@ p{font-size:clamp(16px,3vw,20px);line-height:1.8;color:#f4e5ee}
    reasons to smile. I hope this year brings us closer to all
    the beautiful moments we've been looking forward to.
   </p>
-  <h2 class="heart">Here's to us, Lipi. ❤️</h2>
+  <h2 class="glow">Here's to us, Lipi. ❤️</h2>
   <p>With love, Felix.</p>
  </div>
 </section>
 
 <script>
-const stage1 = document.getElementById("stage1");
-const stage2 = document.getElementById("stage2");
-const presentation = document.getElementById("presentation");
-const slideArea = document.getElementById("slideArea");
-const progressBar = document.getElementById("progressBar");
-const slideCounter = document.getElementById("slideCounter");
-const newYearShow = document.getElementById("newYearShow");
+const stage1=document.getElementById("stage1");
+const stage2=document.getElementById("stage2");
+const presentation=document.getElementById("presentation");
+const slideArea=document.getElementById("slideArea");
+const progressBar=document.getElementById("progressBar");
+const newYearShow=document.getElementById("newYearShow");
 
 function reveal(){
  stage1.classList.add("hidden");
  stage2.classList.remove("hidden");
 }
 
-const slides = [
-`
+const slides=[
+{
+ time:14000,
+ html:`
  <div class="number">A NEW BEGINNING</div>
  <h1>Happy New Year, Lipi! ❤️</h1>
  <h2>To my favourite person</h2>
  <p>As another year begins, I just want you to know how grateful I am that our paths crossed.</p>
- <p>Here is a little something from me to you.</p>
-`,
-`
+ <p>Here is a little something from me to you.</p>`
+},
+{
+ time:18000,
+ html:`
  <div class="number">A LETTER FOR YOU</div>
  <h2>My dearest honey 💌</h2>
  <p>Sometimes I wish distance worked differently. I wish I could be there beside you, sharing the little moments, laughing with you and making memories together.</p>
  <p>But until that day comes, I want you to know that you are appreciated, valued and very special to me.</p>
- <p>Thank you for being you, Lipi. ❤️</p>
-`,
-`
+ <p>Thank you for being you, Lipi. ❤️</p>`
+},
+{
+ time:17000,
+ html:`
  <div class="number">TEN LITTLE REASONS</div>
  <h2>10 Things I Adore About You ❤️</h2>
  <div class="card">01. Your beautiful personality.</div>
  <div class="card">02. The way you make ordinary conversations special.</div>
  <div class="card">03. Your kindness.</div>
  <div class="card">04. Your sense of humour.</div>
- <div class="card">05. The way you express yourself.</div>
-`,
-`
+ <div class="card">05. Your beautiful smile.</div>`
+},
+{
+ time:17000,
+ html:`
  <div class="number">STILL TEN REASONS</div>
  <h2>And five more... ❤️</h2>
- <div class="card">06. Your beautiful smile.</div>
- <div class="card">07. Your uniqueness.</div>
+ <div class="card">06. Your uniqueness.</div>
+ <div class="card">07. The way you express yourself.</div>
  <div class="card">08. The little things you do.</div>
  <div class="card">09. The way you make me feel appreciated.</div>
- <div class="card">10. Simply being Lipi.</div>
-`,
-`
+ <div class="card">10. Simply being Lipi.</div>`
+},
+{
+ time:18000,
+ html:`
  <div class="number">A FEW PROMISES</div>
  <h2>Things I hope to give you ❤️</h2>
  <div class="card">Honesty, even when conversations are difficult.</div>
  <div class="card">Respect, patience and understanding.</div>
  <div class="card">Effort, not just words.</div>
  <div class="card">More laughter and beautiful memories.</div>
- <p>And a genuine commitment to keep growing together.</p>
-`,
-`
+ <p>And a genuine commitment to keep growing together.</p>`
+},
+{
+ time:16000,
+ html:`
  <div class="number">JUST BETWEEN US</div>
  <h2>A little secret... 🤫</h2>
  <p>My favourite part of this whole experience isn't the website, the animations or the countdown.</p>
  <p>It's the person this was made for.</p>
- <h1 class="glow">You, Lipi. ❤️</h1>
-`,
-`
+ <h1 class="glow">You, Lipi. ❤️</h1>`
+},
+{
+ time:16000,
+ html:`
  <div class="number">TWO COUNTRIES, ONE CONNECTION</div>
  <h2>Kenya to India 🇰🇪 🇮🇳</h2>
  <p>Thousands of kilometres may separate us, but they don't erase the connection we've built.</p>
@@ -260,120 +252,112 @@ const slides = [
   <path d="M50 65 Q170 -10 290 65" stroke="#f5a4ca" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
   <circle cx="50" cy="65" r="8" fill="#f5a4ca"/>
   <circle cx="290" cy="65" r="8" fill="#f5a4ca"/>
-  <text x="50" y="95" fill="#fff" text-anchor="middle" font-size="13">KENYA</text>
-  <text x="290" y="95" fill="#fff" text-anchor="middle" font-size="13">INDIA</text>
+  <text x="50" y="95" fill="white" text-anchor="middle" font-size="13">KENYA</text>
+  <text x="290" y="95" fill="white" text-anchor="middle" font-size="13">INDIA</text>
   <text x="170" y="40" fill="#ffd1e6" text-anchor="middle" font-size="20">♥</text>
  </svg>
- <p>One day, may this distance become a beautiful memory.</p>
-`,
-`
+ <p>One day, may this distance become a beautiful memory.</p>`
+},
+{
+ time:18000,
+ html:`
  <div class="number">BEFORE THE CLOCK STRIKES TWELVE</div>
  <h2>Let's welcome 2027 together ✨</h2>
  <p>Whatever this new year brings, I hope it brings you joy, strength, good health, opportunities and beautiful surprises.</p>
  <p>Thank you for being part of my year.</p>
  <h2 class="glow">Ready, Lipi? ❤️</h2>
- <p>Our countdown is waiting...</p>
-`
+ <p>Our countdown is waiting...</p>`
+}
 ];
 
-let currentSlide = 0;
+let currentSlide=0;
+let slideTimer=null;
 
 function renderSlide(){
- if(currentSlide < 0) currentSlide = 0;
+ clearTimeout(slideTimer);
 
- if(currentSlide >= slides.length){
+ if(currentSlide>=slides.length){
   presentation.classList.add("hidden");
   startNewYearShow();
   return;
  }
 
- slideArea.innerHTML = '<div class="slide">' + slides[currentSlide] + '</div>';
- slideCounter.textContent = (currentSlide + 1) + " / " + slides.length;
- progressBar.style.width = ((currentSlide + 1) / slides.length * 100) + "%";
-}
+ const slide=slides[currentSlide];
+ slideArea.innerHTML='<div class="slide">'+slide.html+'</div>';
+ progressBar.style.width=((currentSlide+1)/slides.length*100)+"%";
 
-function nextSlide(){
- currentSlide++;
- renderSlide();
-}
-
-function previousSlide(){
- if(currentSlide > 0){
-  currentSlide--;
+ slideTimer=setTimeout(()=>{
+  currentSlide++;
   renderSlide();
- }
+ },slide.time);
 }
 
 function openSurprise(){
  stage2.classList.add("hidden");
  presentation.classList.remove("hidden");
- currentSlide = 0;
+ currentSlide=0;
  renderSlide();
 }
 
-slideArea.addEventListener("click", function(e){
- if(e.target.closest("button")) return;
- nextSlide();
-});
-
-/* NEW YEAR COUNTDOWN: midnight in India */
-const newYearTarget = Date.UTC(2026, 11, 31, 18, 30, 0);
-let countdownTimer = null;
+/* India midnight: January 1, 2027 */
+const newYearTarget=Date.UTC(2026,11,31,18,30,0);
+let countdownTimer=null;
 
 function updateNewYearShow(){
- const remaining = newYearTarget - Date.now();
+ const remaining=newYearTarget-Date.now();
 
- if(remaining <= 0){
-  document.getElementById("countdownContent").style.display = "none";
-  document.getElementById("celebration").style.display = "block";
+ if(remaining<=0){
+  document.getElementById("countdownContent").style.display="none";
+  document.getElementById("celebration").style.display="block";
   launchFireworks();
   clearInterval(countdownTimer);
   return;
  }
 
- const days = Math.floor(remaining / 86400000);
- const hours = Math.floor((remaining % 86400000) / 3600000);
- const minutes = Math.floor((remaining % 3600000) / 60000);
- const seconds = Math.floor((remaining % 60000) / 1000);
+ const days=Math.floor(remaining/86400000);
+ const hours=Math.floor((remaining%86400000)/3600000);
+ const minutes=Math.floor((remaining%3600000)/60000);
+ const seconds=Math.floor((remaining%60000)/1000);
 
- document.getElementById("bigCountdown").textContent =
-  String(days).padStart(2,"0") + "d " +
-  String(hours).padStart(2,"0") + "h " +
-  String(minutes).padStart(2,"0") + "m " +
-  String(seconds).padStart(2,"0") + "s";
+ document.getElementById("bigCountdown").textContent=
+  String(days).padStart(2,"0")+"d "+
+  String(hours).padStart(2,"0")+"h "+
+  String(minutes).padStart(2,"0")+"m "+
+  String(seconds).padStart(2,"0")+"s";
 }
 
 function startNewYearShow(){
  newYearShow.classList.remove("hidden");
  updateNewYearShow();
- countdownTimer = setInterval(updateNewYearShow,1000);
+ countdownTimer=setInterval(updateNewYearShow,1000);
 }
 
-let fireworksStarted = false;
-function launchFireworks(){
- if(fireworksStarted) return;
- fireworksStarted = true;
+let fireworksStarted=false;
 
- const canvas = document.getElementById("fireworks");
- const ctx = canvas.getContext("2d");
- let particles = [];
+function launchFireworks(){
+ if(fireworksStarted)return;
+ fireworksStarted=true;
+
+ const canvas=document.getElementById("fireworks");
+ const ctx=canvas.getContext("2d");
+ let particles=[];
 
  function resize(){
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
  }
  resize();
  window.addEventListener("resize",resize);
 
  function burst(){
-  const x = Math.random()*canvas.width;
-  const y = Math.random()*canvas.height*.55;
-  const colors = ["#ff8fc2","#ffe7a3","#a9d8ff","#ffffff","#d5a4ff"];
-  const color = colors[Math.floor(Math.random()*colors.length)];
+  const x=Math.random()*canvas.width;
+  const y=Math.random()*canvas.height*.55;
+  const colors=["#ff8fc2","#ffe7a3","#a9d8ff","#ffffff","#d5a4ff"];
+  const color=colors[Math.floor(Math.random()*colors.length)];
 
   for(let i=0;i<65;i++){
-   const angle = Math.random()*Math.PI*2;
-   const speed = 1+Math.random()*4;
+   const angle=Math.random()*Math.PI*2;
+   const speed=1+Math.random()*4;
    particles.push({
     x,y,
     vx:Math.cos(angle)*speed,
@@ -386,7 +370,6 @@ function launchFireworks(){
 
  function animate(){
   ctx.clearRect(0,0,canvas.width,canvas.height);
-
   particles.forEach(p=>{
    p.x+=p.vx;
    p.y+=p.vy;
@@ -398,7 +381,6 @@ function launchFireworks(){
    ctx.arc(p.x,p.y,2.3,0,Math.PI*2);
    ctx.fill();
   });
-
   particles=particles.filter(p=>p.life>0);
   ctx.globalAlpha=1;
   requestAnimationFrame(animate);
@@ -412,7 +394,7 @@ function launchFireworks(){
 /* Floating hearts */
 function createHeart(){
  const heart=document.createElement("div");
- heart.className="floatHeart";
+ heart.className="heart";
  heart.textContent="♥";
  heart.style.left=Math.random()*100+"vw";
  heart.style.fontSize=(12+Math.random()*18)+"px";
@@ -422,6 +404,5 @@ function createHeart(){
 }
 setInterval(createHeart,900);
 </script>
-
 </body>
 </html>
