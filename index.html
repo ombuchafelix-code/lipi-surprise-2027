@@ -45,20 +45,20 @@ button:hover{transform:scale(1.05);box-shadow:0 0 25px #f4a8c677}
 @keyframes floatUp{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
 @keyframes twinkle{from{opacity:.2}to{opacity:1}}
 
-/* OPENING SCREENS */
+/* OPENING */
 .opening{
  width:100%;height:100dvh;display:flex;align-items:center;justify-content:center;
  padding:25px;position:relative;z-index:2
 }
 .opening-content{width:100%;max-width:700px;animation:appear 1s ease}
 
-/* PRESENTATION */
+/* AUTOMATIC PRESENTATION */
 #presentation{
  position:fixed;inset:0;z-index:20;
  background:radial-gradient(ellipse at top,#54203f,#1b1020 55%,#09070d);
 }
 #slideArea{
- position:absolute;inset:0 0 82px 0;
+ position:absolute;inset:0;
  display:flex;align-items:center;justify-content:center;
  overflow:hidden;padding:20px 15px;
 }
@@ -67,7 +67,7 @@ button:hover{transform:scale(1.05);box-shadow:0 0 25px #f4a8c677}
  align-items:center;justify-content:center;
  padding:18px 14px;
 }
-.slide.active{display:flex;animation:slideIn .65s ease}
+.slide.active{display:flex;animation:slideIn .8s ease}
 .slide-inner{
  width:100%;max-width:850px;max-height:100%;
  transform-origin:center center;
@@ -75,20 +75,18 @@ button:hover{transform:scale(1.05);box-shadow:0 0 25px #f4a8c677}
 .slide-inner>section{width:100%;margin:auto}
 .slide-inner .panel{margin:0 auto}
 .slide-inner p{max-width:760px;margin-left:auto;margin-right:auto}
-@keyframes slideIn{from{opacity:0;transform:translateX(35px)}to{opacity:1;transform:translateX(0)}}
-
-#slideControls{
- position:absolute;bottom:0;left:0;width:100%;height:82px;
- display:flex;align-items:center;justify-content:center;gap:12px;
- background:#100914eF;border-top:1px solid #d78bac33;
- padding:10px;z-index:5
+@keyframes slideIn{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
 }
-#slideControls button{margin:0;min-width:105px;padding:12px 20px}
-#backButton{background:#ffffff10;color:#f6dce9;border-color:#d78bac66}
-#nextButton{min-width:125px}
-#slideCounter{font:11px Arial,sans-serif;color:#cba8bc;letter-spacing:2px;min-width:65px}
-#progressTrack{position:absolute;top:0;left:0;width:100%;height:3px;background:#ffffff12}
-#progressBar{height:100%;width:0;background:#f4a8c6;transition:width .4s}
+#progressTrack{
+ position:absolute;top:0;left:0;width:100%;height:3px;
+ background:#ffffff12;z-index:10
+}
+#progressBar{
+ height:100%;width:0;background:#f4a8c6;
+ transition:width .8s linear
+}
 
 /* KENYA TO INDIA */
 .distance-art{width:100%;max-width:620px;margin:15px auto;display:block}
@@ -139,11 +137,7 @@ button:hover{transform:scale(1.05);box-shadow:0 0 25px #f4a8c677}
  .panel{padding:20px 15px}
  p{font-size:14px;line-height:1.6}
  .slide{padding:10px}
- #slideArea{bottom:75px;padding:8px}
- #slideControls{height:75px}
- #slideControls button{min-width:85px;padding:11px 15px;font-size:12px}
- #nextButton{min-width:105px!important}
- #slideCounter{min-width:48px;font-size:10px}
+ #slideArea{padding:8px}
  .couple-scene{height:34vh}
  .scene-caption{bottom:29vh;font-size:9px}
  #newYearShow{padding-top:5vh}
@@ -181,7 +175,7 @@ button:hover{transform:scale(1.05);box-shadow:0 0 25px #f4a8c677}
  </div>
 </div>
 
-<!-- ORIGINAL CONTENT: CONVERTED INTO PRESENTATION SLIDES BY JAVASCRIPT -->
+<!-- CONTENT THAT BECOMES AUTOMATIC SLIDES -->
 <div id="mainContent" class="hidden">
 
 <section>
@@ -237,8 +231,7 @@ button:hover{transform:scale(1.05);box-shadow:0 0 25px #f4a8c677}
  <div class="heart">💌</div>
  <h2>A Secret Message For You</h2>
  <p>There is something else I want you to read...</p>
- <button onclick="openSecret()" id="secretButton">Tap to unlock your secret ❤️</button>
- <div id="secretMessage" class="hidden">
+ <div id="secretMessage">
   <p>Darling, if someone asked me what I would change about our story, I would say I wish the distance were smaller.</p>
   <p>I wish I could share more ordinary moments with you, laugh with you in person and make memories beyond a screen.</p>
   <p>But until those moments come, I hope you always know that you are appreciated, valued and never forgotten.</p>
@@ -284,20 +277,15 @@ button:hover{transform:scale(1.05);box-shadow:0 0 25px #f4a8c677}
  <h2>Let's Welcome 2027 Together</h2>
  <p>Wherever we are tonight, let's look at the same countdown and welcome a new beginning together.</p>
  <p class="signature">You 🇮🇳 & Me 🇰🇪</p>
- <button onclick="startNewYearShow()">Watch 2027 arrive with me ❤️</button>
+ <p class="small">OUR COUNTDOWN IS ABOUT TO BEGIN ❤️</p>
 </section>
 
 </div>
 
-<!-- PRESENTATION NAVIGATION -->
+<!-- AUTOMATIC PRESENTATION -->
 <div id="presentation" class="hidden">
  <div id="progressTrack"><div id="progressBar"></div></div>
  <div id="slideArea"></div>
- <div id="slideControls">
-  <button id="backButton" onclick="previousSlide()">← Back</button>
-  <span id="slideCounter">1 / 1</span>
-  <button id="nextButton" onclick="nextSlide()">Next →</button>
- </div>
 </div>
 
 <!-- FULL SCREEN MIDNIGHT SHOW -->
@@ -397,6 +385,7 @@ function reveal(){
  document.getElementById("stage1").classList.add("hidden");
  document.getElementById("stage2").classList.remove("hidden");
 }
+
 function openSurprise(){
  document.getElementById("stage2").classList.add("hidden");
  buildPresentation();
@@ -404,9 +393,11 @@ function openSurprise(){
  showSlide(0);
 }
 
-// PRESENTATION ENGINE
+// AUTOMATIC PRESENTATION ENGINE
 let slides=[];
 let currentSlide=0;
+let slideTimer=null;
+let progressTimer=null;
 
 function buildPresentation(){
  const source=document.getElementById("mainContent");
@@ -417,8 +408,9 @@ function buildPresentation(){
  const sections=[...source.children].filter(el=>el.tagName==="SECTION");
 
  sections.forEach(section=>{
-  // Split the ten reasons into two separate presentation pages.
   const grid=section.querySelector(".grid");
+
+  // Split the ten reasons into two readable slides.
   if(grid && grid.querySelectorAll(".reason").length===10){
    const cards=[...grid.children];
    const first=section.cloneNode(true);
@@ -447,9 +439,11 @@ function buildPresentation(){
  function addSlide(content){
   const slide=document.createElement("div");
   slide.className="slide";
+
   const inner=document.createElement("div");
   inner.className="slide-inner";
   inner.appendChild(content);
+
   slide.appendChild(inner);
   slideArea.appendChild(slide);
   slides.push(slide);
@@ -473,50 +467,70 @@ function fitSlide(slide){
  inner.style.width=`${100/scale}%`;
 }
 
+// Time to read each slide, in milliseconds.
+function getSlideDuration(index){
+ const section=slides[index]?.querySelector("section");
+ if(!section)return 12000;
+
+ if(section.querySelector(".grid"))return 14000;
+ if(section.classList.contains("secret"))return 17000;
+ if(section.querySelector(".distance-art"))return 17000;
+ if(section.querySelector(".promise"))return 16000;
+ if(section.querySelector(".signature") && section.querySelectorAll("p").length>3)return 19000;
+ if(section.querySelector("h2")?.textContent.includes("Welcome"))return 13000;
+
+ return 11000;
+}
+
 function showSlide(index){
  if(index<0 || index>=slides.length)return;
+
+ clearTimeout(slideTimer);
+ clearInterval(progressTimer);
+
  currentSlide=index;
 
  slides.forEach((slide,i)=>{
   slide.classList.toggle("active",i===index);
  });
 
- document.getElementById("backButton").disabled=index===0;
- document.getElementById("backButton").style.opacity=index===0?".35":"1";
-
- const last=index===slides.length-1;
- document.getElementById("nextButton").textContent=last?"Finish ❤️":"Next →";
- document.getElementById("slideCounter").textContent=`${index+1} / ${slides.length}`;
- document.getElementById("progressBar").style.width=`${((index+1)/slides.length)*100}%`;
+ // The secret message is automatically visible when its slide opens.
+ const secretMessage=slides[index].querySelector("#secretMessage");
+ if(secretMessage){
+  secretMessage.classList.remove("hidden");
+ }
 
  requestAnimationFrame(()=>fitSlide(slides[index]));
-}
 
-function nextSlide(){
- if(currentSlide<slides.length-1){
-  showSlide(currentSlide+1);
- }else{
-  document.getElementById("presentation").classList.add("hidden");
- }
-}
-function previousSlide(){
- if(currentSlide>0)showSlide(currentSlide-1);
+ const duration=getSlideDuration(index);
+ const progressBar=document.getElementById("progressBar");
+
+ progressBar.style.transition="none";
+ progressBar.style.width="0%";
+
+ requestAnimationFrame(()=>{
+  progressBar.style.transition=`width ${duration}ms linear`;
+  progressBar.style.width="100%";
+ });
+
+ // Automatically move to the next slide.
+ slideTimer=setTimeout(()=>{
+  if(currentSlide<slides.length-1){
+   showSlide(currentSlide+1);
+  }else{
+   // The final slide automatically leads into the countdown.
+   startNewYearShow();
+  }
+ },duration);
 }
 
 window.addEventListener("resize",()=>{
  if(slides[currentSlide])fitSlide(slides[currentSlide]);
 });
 
-function openSecret(){
- document.getElementById("secretMessage").classList.remove("hidden");
- document.getElementById("secretButton").classList.add("hidden");
- setTimeout(()=>{
-  if(slides[currentSlide])fitSlide(slides[currentSlide]);
- },100);
-}
-
 // INDIA MIDNIGHT COUNTDOWN
 // January 1, 2027 at 00:00 in India (IST).
+// This is December 31, 2026 at 21:30 in Kenya.
 const newYearTarget=Date.UTC(2026,11,31,18,30,0);
 
 function formatRemaining(remaining){
@@ -525,13 +539,16 @@ function formatRemaining(remaining){
  const seconds=Math.floor((remaining%60000)/1000);
  return `${hours}h ${minutes}m ${seconds}s`;
 }
+
 function updateCountdown(){
  const remaining=newYearTarget-Date.now();
  const display=document.getElementById("countdown");
+
  display.textContent=remaining<=0
   ?"✨ HAPPY 2027, INDIA! ✨"
   :"INDIA'S NEW YEAR: "+formatRemaining(remaining);
 }
+
 updateCountdown();
 setInterval(updateCountdown,1000);
 
@@ -542,14 +559,19 @@ let noteTimer=null;
 let celebrationStarted=false;
 
 function startNewYearShow(){
+ clearTimeout(slideTimer);
+ clearInterval(progressTimer);
+
  document.getElementById("presentation").classList.add("hidden");
 
  const screen=document.getElementById("newYearShow");
  screen.classList.remove("hidden","close-moment");
+
  document.getElementById("watching").classList.remove("hidden");
  document.getElementById("celebration").classList.add("hidden");
  document.getElementById("finalNote").classList.remove("show");
  document.getElementById("fireworks").innerHTML="";
+
  celebrationStarted=false;
 
  clearInterval(newYearInterval);
@@ -588,6 +610,7 @@ function launchFirework(){
  for(let i=0;i<34;i++){
   const particle=document.createElement("div");
   particle.className="particle";
+
   const angle=(Math.PI*2*i)/34;
   const distance=45+Math.random()*105;
 
@@ -605,6 +628,7 @@ function launchFirework(){
 
 function showFireworks(){
  clearInterval(newYearInterval);
+
  document.getElementById("watching").classList.add("hidden");
  document.getElementById("celebration").classList.remove("hidden");
 
@@ -632,9 +656,11 @@ function createHeart(){
  heart.style.left=Math.random()*100+"vw";
  heart.style.fontSize=(12+Math.random()*20)+"px";
  heart.style.animationDuration=(7+Math.random()*8)+"s";
+
  document.body.appendChild(heart);
  setTimeout(()=>heart.remove(),16000);
 }
+
 setInterval(createHeart,800);
 
 for(let i=0;i<45;i++){
