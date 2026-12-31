@@ -1,676 +1,374 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100914">
-<title>For Lipi ❤️</title>
-
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden}
-body{
- background:radial-gradient(ellipse at top,#54203f,#1b1020 55%,#09070d);
- color:#fff;font-family:Georgia,serif;text-align:center;
-}
-.hidden{display:none!important}
-.tag{color:#e7a8c5;letter-spacing:4px;text-transform:uppercase;font:11px Arial,sans-serif}
-.heart{font-size:60px;margin:20px 0;animation:pulse 1.7s infinite}
-h1{color:#ffd5e7;font-size:clamp(34px,7vw,60px);margin:18px 0;text-shadow:0 0 25px #ed8bb755}
-h2{color:#ffc5dc;font-size:clamp(23px,4vw,31px);margin-bottom:17px}
-h3{color:#ffc5dc;margin-bottom:10px}
-p{color:#ead8e3;font-size:16px;line-height:1.75;margin-bottom:13px}
-button{
- margin:12px 7px;padding:14px 25px;border:1px solid #f5b4d0;
- border-radius:40px;background:linear-gradient(135deg,#f4a8c6,#c86b96);
- color:#301426;font-size:14px;font-weight:bold;cursor:pointer;transition:.3s
-}
-button:hover{transform:scale(1.05);box-shadow:0 0 25px #f4a8c677}
-.signature{color:#ffb9d5!important;font-size:19px!important}
-.small{color:#bd9aaf;font:11px Arial,sans-serif;letter-spacing:2px}
-.panel{margin:12px auto;padding:23px 20px;border:1px solid #b96b9166;border-radius:20px;background:#ffffff0b;box-shadow:0 10px 35px #00000022}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
-.reason{padding:14px 9px;border:1px solid #d78bac44;border-radius:14px;background:linear-gradient(145deg,#ffffff12,#ffffff04)}
-.reason .emoji{font-size:25px;margin-bottom:7px}
-.reason h3{font-size:14px}
-.reason p{font-size:12px;line-height:1.5;margin:0}
-.promise{text-align:left;padding:11px 8px;border-bottom:1px solid #d78bac33;color:#f0dce7;line-height:1.6;font-size:14px}
-.promise:last-child{border:0}
-.secret{border:1px dashed #f5b4d0;background:#f4a8c60c}
-.floating{position:fixed;bottom:-35px;color:#f4a8c6;opacity:.4;pointer-events:none;animation:floatUp linear infinite;z-index:1}
-.star{position:fixed;width:3px;height:3px;border-radius:50%;background:#fff1fa;box-shadow:0 0 8px #ffd5e7;animation:twinkle 2s infinite alternate;pointer-events:none}
-@keyframes pulse{50%{transform:scale(1.15)}}
-@keyframes appear{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-@keyframes floatUp{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
-@keyframes twinkle{from{opacity:.2}to{opacity:1}}
-
-/* OPENING */
-.opening{
- width:100%;height:100dvh;display:flex;align-items:center;justify-content:center;
- padding:25px;position:relative;z-index:2
-}
-.opening-content{width:100%;max-width:700px;animation:appear 1s ease}
-
-/* AUTOMATIC PRESENTATION */
-#presentation{
- position:fixed;inset:0;z-index:20;
- background:radial-gradient(ellipse at top,#54203f,#1b1020 55%,#09070d);
-}
-#slideArea{
- position:absolute;inset:0;
- display:flex;align-items:center;justify-content:center;
- overflow:hidden;padding:20px 15px;
-}
-.slide{
- position:absolute;inset:0;display:none;
- align-items:center;justify-content:center;
- padding:18px 14px;
-}
-.slide.active{display:flex;animation:slideIn .8s ease}
-.slide-inner{
- width:100%;max-width:850px;max-height:100%;
- transform-origin:center center;
-}
-.slide-inner>section{width:100%;margin:auto}
-.slide-inner .panel{margin:0 auto}
-.slide-inner p{max-width:760px;margin-left:auto;margin-right:auto}
-@keyframes slideIn{
- from{opacity:0;transform:translateY(25px)}
- to{opacity:1;transform:translateY(0)}
-}
-#progressTrack{
- position:absolute;top:0;left:0;width:100%;height:3px;
- background:#ffffff12;z-index:10
-}
-#progressBar{
- height:100%;width:0;background:#f4a8c6;
- transition:width .8s linear
-}
-
-/* KENYA TO INDIA */
-.distance-art{width:100%;max-width:620px;margin:15px auto;display:block}
-.route-line{stroke-dasharray:9 10;animation:travel 2.5s linear infinite}
-.route-dot{filter:drop-shadow(0 0 8px #ff9acb);animation:dotPulse 1.5s infinite alternate}
-@keyframes travel{to{stroke-dashoffset:-76}}
-@keyframes dotPulse{to{opacity:.45;transform:scale(.8);transform-origin:center}}
-
-/* MIDNIGHT SHOW */
-#newYearShow{
- position:fixed;inset:0;z-index:1000;
- background:radial-gradient(ellipse at 50% 35%,#43204f,#160e25 55%,#07050d);
- display:flex;align-items:flex-start;justify-content:center;
- padding:5vh 18px 0;overflow:hidden
-}
-#newYearShow.hidden{display:none!important}
-.show-content{width:100%;max-width:750px;position:relative;z-index:3;animation:appear 1s ease}
-#watching,#celebration{width:100%}
-#watching h2{font-size:clamp(25px,5vw,38px);margin:20px 0}
-#watching p{font-size:clamp(14px,3vw,18px)}
-#bigCountdown{font-size:clamp(38px,13vw,100px);color:#ffd5e7;margin:25px 0;text-shadow:0 0 35px #ff80bb;font-weight:bold;font-variant-numeric:tabular-nums}
-#celebration{padding-top:2vh}
-#celebration h1{font-size:clamp(27px,7vw,58px);animation:appear 2s ease}
-.year-reveal{font-size:clamp(95px,25vw,190px);font-weight:bold;color:#ffe1ee;text-shadow:0 0 20px #ff66b3,0 0 65px #ff168b;animation:yearPop 1.5s ease both;line-height:1.1}
-@keyframes yearPop{from{transform:scale(.1);opacity:0}to{transform:scale(1);opacity:1}}
-#fireworks{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.particle{position:absolute;width:5px;height:5px;border-radius:50%;animation:explode 1.7s ease-out forwards;box-shadow:0 0 10px currentColor}
-@keyframes explode{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.1);opacity:0}}
-
-/* THE TWO FIGURES */
-.couple-scene{position:absolute;z-index:2;bottom:-2px;left:0;width:100%;height:min(43vh,350px);pointer-events:none;overflow:visible}
-.couple-scene svg{width:100%;height:100%;display:block}
-.figure-boy,.figure-girl{transform-box:fill-box;transition:transform 2s ease}
-#newYearShow.close-moment .figure-boy{transform:translateX(12px) rotate(-5deg)}
-#newYearShow.close-moment .figure-girl{transform:translateX(-12px) rotate(5deg)}
-.couple-hearts{opacity:0;transform:scale(.2);transform-origin:center;transition:all 1s ease}
-#newYearShow.close-moment .couple-hearts{opacity:1;transform:scale(1)}
-.couple-hearts text{filter:drop-shadow(0 0 10px #ff8ac8)}
-.scene-caption{position:absolute;bottom:34vh;left:0;width:100%;color:#e8c5dc;font:11px Arial,sans-serif;letter-spacing:3px;opacity:.8;z-index:3}
-#finalNote{opacity:0;transform:translateY(18px);transition:opacity 2s ease,transform 2s ease;margin:22px auto 0;padding:15px 18px;max-width:580px;border:1px solid #f5b4d077;border-radius:18px;background:#170c25dd;position:relative;z-index:5}
-#finalNote.show{opacity:1;transform:translateY(0)}
-#finalNote p{font-size:clamp(14px,3vw,17px);margin-bottom:10px}
-
-@media(max-width:650px){
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .reason{padding:12px 8px}
- .reason p{font-size:12px}
- .panel{padding:20px 15px}
- p{font-size:14px;line-height:1.6}
- .slide{padding:10px}
- #slideArea{padding:8px}
- .couple-scene{height:34vh}
- .scene-caption{bottom:29vh;font-size:9px}
- #newYearShow{padding-top:5vh}
- #celebration{padding-top:3vh}
- #finalNote{margin-top:12px;padding:12px}
-}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important}
- .route-line{animation:none}
-}
-</style>
-</head>
-
-<body>
-
-<!-- FIRST SCREEN -->
-<div class="opening" id="stage1">
- <div class="opening-content">
-  <div class="tag">A little mystery from across the miles</div>
-  <div class="heart">❤️</div>
-  <h1>Hey, you...</h1>
-  <p>Someone in Kenya has a little message for you.<br>Someone who wanted to make your New Year special.</p>
-  <button onclick="reveal()">Find out who ❤️</button>
- </div>
-</div>
-
-<!-- SECOND SCREEN -->
-<div class="opening hidden" id="stage2">
- <div class="opening-content">
-  <div class="tag">Your mystery person is...</div>
-  <div class="heart">💗</div>
-  <h1>It's Felix!</h1>
-  <p>Yes, honey. It's me.<br>I may not be beside you tonight, but I wanted to make sure you had something special from me.</p>
-  <button onclick="openSurprise()">Open your surprise 💌</button>
- </div>
-</div>
-
-<!-- CONTENT THAT BECOMES AUTOMATIC SLIDES -->
-<div id="mainContent" class="hidden">
-
-<section>
- <div class="tag">A new chapter begins</div>
- <div class="heart">❤️</div>
- <h1>Happy New Year, Lipi!</h1>
- <p>To my favourite person.<br>A little piece of my heart, travelling from Kenya to India.</p>
- <div class="countdown" id="countdown"></div>
-</section>
-
-<section class="panel">
- <div class="tag">A letter from Kenya</div>
- <h2>My dearest honey 💌</h2>
- <p>Honey, I wish you could see yourself through my eyes for just a moment. Your beauty catches my attention, but your personality is what makes you so special to me.</p>
- <p>It's the little things about you, the way you talk, the way you make ordinary moments memorable, and simply the fact that you're you. I wouldn't want you to be anyone else.</p>
- <p>If I could choose where to be when this new year begins, I would choose to be beside you. But even with all these miles between Kenya and India, you remain someone incredibly special in my life.</p>
- <p>Thank you for every conversation, every smile and every moment we've shared. I hope 2027 brings you happiness, peace, success and everything your heart wishes for.</p>
- <p class="signature">Happy New Year, honey. ❤️<br>Love, Felix</p>
-</section>
-
-<section>
- <div class="tag">A little list from my heart</div>
- <h2>10 Things I Adore About You ❤️</h2>
- <p>There are countless reasons, but here are ten.</p>
- <div class="grid">
-  <div class="reason"><div class="emoji">✨</div><h3>Your beauty</h3><p>You have a way of catching my attention without even trying.</p></div>
-  <div class="reason"><div class="emoji">🌷</div><h3>Your personality</h3><p>The person you are makes you even more special.</p></div>
-  <div class="reason"><div class="emoji">😊</div><h3>Your smile</h3><p>One of those little things that can brighten an ordinary day.</p></div>
-  <div class="reason"><div class="emoji">💬</div><h3>Our conversations</h3><p>I love the moments we spend talking, even about the smallest things.</p></div>
-  <div class="reason"><div class="emoji">🦋</div><h3>Your uniqueness</h3><p>There is nobody else quite like you.</p></div>
-  <div class="reason"><div class="emoji">💗</div><h3>Your little ways</h3><p>Even the little things you do can make a moment memorable.</p></div>
-  <div class="reason"><div class="emoji">🌙</div><h3>Your presence</h3><p>Even from far away, you make my days feel more meaningful.</p></div>
-  <div class="reason"><div class="emoji">🌹</div><h3>Your kindness</h3><p>I appreciate the warmth and care you bring into my life.</p></div>
-  <div class="reason"><div class="emoji">🥰</div><h3>The way you make me feel</h3><p>Some conversations stay with me long after they end.</p></div>
-  <div class="reason"><div class="emoji">❤️</div><h3>Simply being YOU</h3><p>Because the best thing about you is that you are yourself.</p></div>
- </div>
-</section>
-
-<section class="panel">
- <div class="tag">A little something for 2027</div>
- <h2>My Promises to You 🤍</h2>
- <div class="promise">❤️ I promise to keep making time for our conversations.</div>
- <div class="promise">🌷 I promise to listen and make an effort to understand you.</div>
- <div class="promise">✨ I promise to celebrate your achievements and encourage your dreams.</div>
- <div class="promise">💌 I promise to be honest with you, even when conversations are difficult.</div>
- <div class="promise">🌙 I promise to keep creating beautiful memories with you.</div>
- <div class="promise">🥰 I promise never to take the little moments we share for granted.</div>
- <p class="signature">Babe, let's make 2027 a beautiful chapter. ❤️</p>
-</section>
-
-<section class="panel secret">
- <div class="tag">One last little surprise</div>
- <div class="heart">💌</div>
- <h2>A Secret Message For You</h2>
- <p>There is something else I want you to read...</p>
- <div id="secretMessage">
-  <p>Darling, if someone asked me what I would change about our story, I would say I wish the distance were smaller.</p>
-  <p>I wish I could share more ordinary moments with you, laugh with you in person and make memories beyond a screen.</p>
-  <p>But until those moments come, I hope you always know that you are appreciated, valued and never forgotten.</p>
-  <p class="signature">You are my favourite notification. ❤️</p>
- </div>
-</section>
-
-<section class="panel">
- <div class="tag">From one country to another</div>
- <h2>Kenya to India 🌍❤️</h2>
- <p>Different countries. Different time zones. One beautiful story still being written.</p>
-
- <svg class="distance-art" viewBox="0 0 620 250" role="img" aria-label="A glowing connection from Kenya to India">
-  <defs>
-   <linearGradient id="routeGradient" x1="0" x2="1">
-    <stop offset="0%" stop-color="#ff8abf"/>
-    <stop offset="100%" stop-color="#ffe6a8"/>
-   </linearGradient>
-   <filter id="routeGlow"><feGaussianBlur stdDeviation="5"/></filter>
-  </defs>
-  <ellipse cx="310" cy="120" rx="265" ry="92" fill="#ffffff05" stroke="#e7a8c555" stroke-width="1.5"/>
-  <path d="M70 130 Q170 10 310 85 T550 105" fill="none" stroke="#ffffff12" stroke-width="2"/>
-  <path d="M70 130 Q310 -5 550 105" fill="none" stroke="#ff9acb" stroke-opacity=".2" stroke-width="8" filter="url(#routeGlow)"/>
-  <path class="route-line" d="M70 130 Q310 -5 550 105" fill="none" stroke="url(#routeGradient)" stroke-width="3" stroke-linecap="round"/>
-  <circle class="route-dot" cx="70" cy="130" r="9" fill="#ff9acb"/>
-  <circle class="route-dot" cx="550" cy="105" r="9" fill="#ffe6a8"/>
-  <text x="70" y="166" fill="#ffd5e7" font-size="17" text-anchor="middle">KENYA 🇰🇪</text>
-  <text x="550" y="141" fill="#ffd5e7" font-size="17" text-anchor="middle">INDIA 🇮🇳</text>
-  <text x="310" y="195" fill="#e8c5dc" font-size="13" text-anchor="middle">CONNECTED BY SOMETHING SPECIAL</text>
-  <text x="310" y="220" fill="#ffb9d5" font-size="19" text-anchor="middle">♡</text>
- </svg>
-
- <p>Even with a whole distance between us, a message can still make two people feel close.</p>
- <h1>Here's to us, Lipi! ❤️</h1>
- <p>May 2027 give us more reasons to smile, more memories to make and more beautiful moments to look forward to.</p>
- <p class="signature">Forever cheering for you,<br>Felix ❤️</p>
- <p class="small">JANUARY 1, 2027</p>
-</section>
-
-<section class="panel">
- <div class="tag">One moment. Two countries. One new year.</div>
- <div class="heart">🌌</div>
- <h2>Let's Welcome 2027 Together</h2>
- <p>Wherever we are tonight, let's look at the same countdown and welcome a new beginning together.</p>
- <p class="signature">You 🇮🇳 & Me 🇰🇪</p>
- <p class="small">OUR COUNTDOWN IS ABOUT TO BEGIN ❤️</p>
-</section>
-
-</div>
-
-<!-- AUTOMATIC PRESENTATION -->
-<div id="presentation" class="hidden">
- <div id="progressTrack"><div id="progressBar"></div></div>
- <div id="slideArea"></div>
-</div>
-
-<!-- FULL SCREEN MIDNIGHT SHOW -->
-<div id="newYearShow" class="hidden">
- <div id="watching" class="show-content">
-  <div class="tag">KENYA 🇰🇪 · INDIA 🇮🇳</div>
-  <h2>Under the same sky...</h2>
-  <p>Two people, two countries, watching the same stars.<br>A new chapter is almost here.</p>
-  <div id="bigCountdown">Loading...</div>
-  <p class="small">INDIAN MIDNIGHT • JANUARY 1, 2027</p>
- </div>
-
- <div id="celebration" class="show-content hidden">
-  <div class="year-reveal">2027</div>
-  <h1>HAPPY NEW YEAR, HONEY! ❤️</h1>
-  <p class="final-note">Kenya to India, with love.</p>
-  <p class="signature">Here's to another beautiful chapter. ❤️</p>
-  <div id="finalNote">
-   <div class="tag">A final message from Felix</div>
-   <p>Darling, if I could make one wish for this new year, it would be that we get to turn some of these wishes into real memories.</p>
-   <p>Until that day comes, never forget how special you are. No distance can take away the happiness your presence brings into my life.</p>
-   <p>Thank you for being part of my story. Here's to more laughter, more understanding, more growth and more beautiful moments together.</p>
-   <p class="signature">Happy 2027, Lipi. ❤️<br>— Felix</p>
-  </div>
- </div>
-
- <div id="fireworks"></div>
- <div class="scene-caption">TWO HEARTS • ONE SKY</div>
-
- <div class="couple-scene">
-  <svg viewBox="0 0 900 350" role="img" aria-label="An illustrated boy and girl sitting together, watching the New Year fireworks">
-   <defs>
-    <linearGradient id="nightGlow" x1="0" y1="0" x2="0" y2="1">
-     <stop offset="0%" stop-color="#f18ac8" stop-opacity=".18"/>
-     <stop offset="100%" stop-color="#321a43" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="boyCoat" x1="0" y1="0" x2="1" y2="1">
-     <stop stop-color="#64719e"/><stop offset="1" stop-color="#252a48"/>
-    </linearGradient>
-    <linearGradient id="girlDress" x1="0" y1="0" x2="1" y2="1">
-     <stop stop-color="#bd668f"/><stop offset="1" stop-color="#572747"/>
-    </linearGradient>
-    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
-     <stop stop-color="#302039"/><stop offset="1" stop-color="#100b19"/>
-    </linearGradient>
-   </defs>
-   <ellipse cx="450" cy="300" rx="430" ry="70" fill="url(#nightGlow)"/>
-   <path d="M0 312 Q180 286 330 309 T620 304 T900 310 L900 350 L0 350Z" fill="url(#ground)"/>
-   <path d="M0 314 Q180 286 330 309 T620 304 T900 310" fill="none" stroke="#b36d9a" stroke-opacity=".45" stroke-width="2"/>
-   <g fill="#fff0fa" opacity=".85">
-    <circle cx="95" cy="65" r="2"/><circle cx="190" cy="105" r="1.5"/>
-    <circle cx="320" cy="52" r="2"/><circle cx="510" cy="88" r="1.5"/>
-    <circle cx="690" cy="50" r="2"/><circle cx="810" cy="115" r="1.5"/>
-    <circle cx="755" cy="180" r="1.5"/><circle cx="130" cy="190" r="1.5"/>
-   </g>
-
-   <g class="figure-boy">
-    <ellipse cx="350" cy="302" rx="65" ry="10" fill="#080711" opacity=".6"/>
-    <path d="M307 268 Q285 290 270 310 L325 310 Q352 289 360 275Z" fill="#20263f"/>
-    <path d="M350 270 Q372 286 393 310 L435 310 Q412 282 386 264Z" fill="#20263f"/>
-    <path d="M291 177 Q350 145 409 177 L431 280 Q370 303 286 280Z" fill="url(#boyCoat)" stroke="#8992b8" stroke-opacity=".3" stroke-width="2"/>
-    <path d="M331 151 L331 177 Q350 190 370 177 L369 151Z" fill="#a96f64"/>
-    <ellipse cx="350" cy="128" rx="43" ry="51" fill="#a96f64"/>
-    <path d="M308 132 Q299 79 348 75 Q398 76 393 130 L383 112 Q366 120 354 103 Q340 121 313 116Z" fill="#17131d"/>
-    <path d="M309 126 Q301 145 316 155 L320 130Z" fill="#17131d"/>
-    <path d="M292 189 Q264 214 281 245 L305 240 L319 203Z" fill="#a96f64"/>
-    <path d="M406 190 Q430 214 419 239 L397 237 L385 203Z" fill="#a96f64"/>
-   </g>
-
-   <g class="figure-girl">
-    <ellipse cx="530" cy="302" rx="68" ry="10" fill="#080711" opacity=".6"/>
-    <path d="M478 270 Q456 292 453 310 L502 310 Q520 291 523 276Z" fill="#38233f"/>
-    <path d="M525 270 Q550 290 564 310 L610 310 Q590 282 558 264Z" fill="#38233f"/>
-    <path d="M473 177 Q532 145 592 179 L614 282 Q541 303 458 282Z" fill="url(#girlDress)" stroke="#e8a0c2" stroke-opacity=".35" stroke-width="2"/>
-    <path d="M510 151 L510 177 Q531 190 552 177 L551 151Z" fill="#d99b88"/>
-    <path d="M484 117 Q476 72 529 66 Q585 69 579 130 L582 201 Q561 222 548 192 L545 125Z" fill="#251622"/>
-    <ellipse cx="531" cy="125" rx="41" ry="49" fill="#d99b88"/>
-    <path d="M490 128 Q480 75 530 70 Q579 73 573 126 Q557 110 547 93 Q525 116 490 128Z" fill="#251622"/>
-    <path d="M489 120 Q472 158 489 206 Q501 219 506 191 L505 135Z" fill="#251622"/>
-    <path d="M565 120 Q585 159 573 204 Q560 219 555 190 L556 133Z" fill="#251622"/>
-    <path d="M478 190 Q450 215 468 246 L490 240 L505 205Z" fill="#d99b88"/>
-    <path d="M585 190 Q610 212 596 245 L575 240 L562 205Z" fill="#d99b88"/>
-   </g>
-
-   <g class="couple-hearts">
-    <text x="432" y="155" font-size="30" fill="#ff8ac8">♥</text>
-    <text x="455" y="125" font-size="20" fill="#ffe0ef">♥</text>
-    <text x="475" y="157" font-size="14" fill="#ffadd7">♥</text>
-   </g>
-  </svg>
- </div>
-</div>
-
 <script>
 // OPENING SCREENS
 function reveal(){
- document.getElementById("stage1").classList.add("hidden");
- document.getElementById("stage2").classList.remove("hidden");
+  document.getElementById("stage1").classList.add("hidden");
+  document.getElementById("stage2").classList.remove("hidden");
 }
+
+// PRESENTATION STATE
+let slides = [];
+let currentSlide = 0;
+let slideStartedAt = 0;
+let slideDuration = 0;
+let presentationInterval = null;
+let presentationRunning = false;
+let transitioning = false;
 
 function openSurprise(){
- document.getElementById("stage2").classList.add("hidden");
- buildPresentation();
- document.getElementById("presentation").classList.remove("hidden");
- showSlide(0);
+  document.getElementById("stage2").classList.add("hidden");
+  buildPresentation();
+
+  document.getElementById("presentation").classList.remove("hidden");
+
+  presentationRunning = true;
+  showSlide(0);
 }
 
-// AUTOMATIC PRESENTATION ENGINE
-let slides=[];
-let currentSlide=0;
-let slideTimer=null;
-let progressTimer=null;
-
 function buildPresentation(){
- const source=document.getElementById("mainContent");
- const slideArea=document.getElementById("slideArea");
- slideArea.innerHTML="";
- slides=[];
+  const source = document.getElementById("mainContent");
+  const slideArea = document.getElementById("slideArea");
 
- const sections=[...source.children].filter(el=>el.tagName==="SECTION");
+  slideArea.innerHTML = "";
+  slides = [];
 
- sections.forEach(section=>{
-  const grid=section.querySelector(".grid");
+  const sections = [...source.children].filter(
+    el => el.tagName === "SECTION"
+  );
 
-  // Split the ten reasons into two readable slides.
-  if(grid && grid.querySelectorAll(".reason").length===10){
-   const cards=[...grid.children];
-   const first=section.cloneNode(true);
-   const second=section.cloneNode(true);
+  sections.forEach(section => {
+    const grid = section.querySelector(".grid");
 
-   const firstGrid=first.querySelector(".grid");
-   const secondGrid=second.querySelector(".grid");
+    if(grid && grid.querySelectorAll(".reason").length === 10){
+      const cards = [...grid.children];
 
-   firstGrid.innerHTML="";
-   secondGrid.innerHTML="";
+      const first = section.cloneNode(true);
+      const second = section.cloneNode(true);
 
-   cards.slice(0,5).forEach(card=>firstGrid.appendChild(card.cloneNode(true)));
-   cards.slice(5).forEach(card=>secondGrid.appendChild(card.cloneNode(true)));
+      first.querySelector(".grid").innerHTML = "";
+      second.querySelector(".grid").innerHTML = "";
 
-   second.querySelector("h2").textContent="And five more things I adore ❤️";
-   second.querySelector(".tag").textContent="The list continues...";
-   second.querySelector("p").textContent="Because five reasons were never going to be enough.";
+      cards.slice(0,5).forEach(card =>
+        first.querySelector(".grid").appendChild(card.cloneNode(true))
+      );
 
-   addSlide(first);
-   addSlide(second);
-  }else{
-   addSlide(section.cloneNode(true));
+      cards.slice(5).forEach(card =>
+        second.querySelector(".grid").appendChild(card.cloneNode(true))
+      );
+
+      second.querySelector("h2").textContent =
+        "And five more things I adore ❤️";
+
+      second.querySelector(".tag").textContent =
+        "The list continues...";
+
+      second.querySelector("p").textContent =
+        "Because five reasons were never going to be enough.";
+
+      addSlide(first);
+      addSlide(second);
+    } else {
+      addSlide(section.cloneNode(true));
+    }
+  });
+
+  function addSlide(content){
+    const slide = document.createElement("div");
+    slide.className = "slide";
+
+    const inner = document.createElement("div");
+    inner.className = "slide-inner";
+    inner.appendChild(content);
+
+    slide.appendChild(inner);
+    slideArea.appendChild(slide);
+    slides.push(slide);
   }
- });
+}
 
- function addSlide(content){
-  const slide=document.createElement("div");
-  slide.className="slide";
+function getSlideDuration(index){
+  const section = slides[index]?.querySelector("section");
 
-  const inner=document.createElement("div");
-  inner.className="slide-inner";
-  inner.appendChild(content);
+  if(!section) return 12000;
+  if(section.querySelector(".grid")) return 16000;
+  if(section.classList.contains("secret")) return 18000;
+  if(section.querySelector(".distance-art")) return 18000;
+  if(section.querySelector(".promise")) return 17000;
 
-  slide.appendChild(inner);
-  slideArea.appendChild(slide);
-  slides.push(slide);
- }
+  if(
+    section.querySelector(".signature") &&
+    section.querySelectorAll("p").length > 3
+  ) return 20000;
+
+  if(section.querySelector("h2")?.textContent.includes("Welcome")){
+    return 14000;
+  }
+
+  return 13000;
 }
 
 function fitSlide(slide){
- const inner=slide.querySelector(".slide-inner");
- if(!inner)return;
+  const inner = slide.querySelector(".slide-inner");
+  if(!inner) return;
 
- inner.style.transform="scale(1)";
- inner.style.width="100%";
+  inner.style.transform = "none";
+  inner.style.width = "100%";
 
- const availableW=slide.clientWidth-24;
- const availableH=slide.clientHeight-24;
- const contentW=inner.scrollWidth;
- const contentH=inner.scrollHeight;
+  const availableW = slide.clientWidth - 24;
+  const availableH = slide.clientHeight - 24;
 
- const scale=Math.min(1,availableW/contentW,availableH/contentH);
- inner.style.transform=`scale(${scale})`;
- inner.style.width=`${100/scale}%`;
-}
+  const contentW = inner.scrollWidth;
+  const contentH = inner.scrollHeight;
 
-// Time to read each slide, in milliseconds.
-function getSlideDuration(index){
- const section=slides[index]?.querySelector("section");
- if(!section)return 12000;
+  if(!contentW || !contentH) return;
 
- if(section.querySelector(".grid"))return 14000;
- if(section.classList.contains("secret"))return 17000;
- if(section.querySelector(".distance-art"))return 17000;
- if(section.querySelector(".promise"))return 16000;
- if(section.querySelector(".signature") && section.querySelectorAll("p").length>3)return 19000;
- if(section.querySelector("h2")?.textContent.includes("Welcome"))return 13000;
+  const scale = Math.min(
+    1,
+    availableW / contentW,
+    availableH / contentH
+  );
 
- return 11000;
+  inner.style.transform = `scale(${scale})`;
+  inner.style.width = `${100 / scale}%`;
 }
 
 function showSlide(index){
- if(index<0 || index>=slides.length)return;
+  if(index < 0 || index >= slides.length) return;
 
- clearTimeout(slideTimer);
- clearInterval(progressTimer);
+  transitioning = true;
 
- currentSlide=index;
+  slides.forEach((slide, i) => {
+    slide.classList.toggle("active", i === index);
+  });
 
- slides.forEach((slide,i)=>{
-  slide.classList.toggle("active",i===index);
- });
+  currentSlide = index;
+  slideDuration = getSlideDuration(index);
+  slideStartedAt = Date.now();
 
- // The secret message is automatically visible when its slide opens.
- const secretMessage=slides[index].querySelector("#secretMessage");
- if(secretMessage){
-  secretMessage.classList.remove("hidden");
- }
+  const secretMessage = slides[index].querySelector("#secretMessage");
 
- requestAnimationFrame(()=>fitSlide(slides[index]));
-
- const duration=getSlideDuration(index);
- const progressBar=document.getElementById("progressBar");
-
- progressBar.style.transition="none";
- progressBar.style.width="0%";
-
- requestAnimationFrame(()=>{
-  progressBar.style.transition=`width ${duration}ms linear`;
-  progressBar.style.width="100%";
- });
-
- // Automatically move to the next slide.
- slideTimer=setTimeout(()=>{
-  if(currentSlide<slides.length-1){
-   showSlide(currentSlide+1);
-  }else{
-   // The final slide automatically leads into the countdown.
-   startNewYearShow();
+  if(secretMessage){
+    secretMessage.classList.remove("hidden");
   }
- },duration);
+
+  const progressBar = document.getElementById("progressBar");
+
+  progressBar.style.transition = "none";
+  progressBar.style.width = "0%";
+
+  requestAnimationFrame(() => {
+    fitSlide(slides[index]);
+
+    requestAnimationFrame(() => {
+      progressBar.style.transition =
+        `width ${slideDuration}ms linear`;
+
+      progressBar.style.width = "100%";
+    });
+  });
+
+  transitioning = false;
+
+  clearInterval(presentationInterval);
+
+  presentationInterval = setInterval(checkSlideProgress, 250);
 }
 
-window.addEventListener("resize",()=>{
- if(slides[currentSlide])fitSlide(slides[currentSlide]);
+function checkSlideProgress(){
+  if(!presentationRunning || transitioning) return;
+
+  const elapsed = Date.now() - slideStartedAt;
+
+  if(elapsed >= slideDuration){
+    advanceSlide();
+  }
+}
+
+function advanceSlide(){
+  if(!presentationRunning || transitioning) return;
+
+  if(currentSlide < slides.length - 1){
+    showSlide(currentSlide + 1);
+  } else {
+    presentationRunning = false;
+    clearInterval(presentationInterval);
+    startNewYearShow();
+  }
+}
+
+// Tap anywhere on a presentation slide to advance.
+document.getElementById("slideArea").addEventListener("click", () => {
+  advanceSlide();
+});
+
+window.addEventListener("resize", () => {
+  if(slides[currentSlide]){
+    fitSlide(slides[currentSlide]);
+  }
 });
 
 // INDIA MIDNIGHT COUNTDOWN
-// January 1, 2027 at 00:00 in India (IST).
-// This is December 31, 2026 at 21:30 in Kenya.
-const newYearTarget=Date.UTC(2026,11,31,18,30,0);
+const newYearTarget = Date.UTC(2026, 11, 31, 18, 30, 0);
 
 function formatRemaining(remaining){
- const hours=Math.floor(remaining/3600000);
- const minutes=Math.floor((remaining%3600000)/60000);
- const seconds=Math.floor((remaining%60000)/1000);
- return `${hours}h ${minutes}m ${seconds}s`;
+  const hours = Math.floor(remaining / 3600000);
+  const minutes = Math.floor((remaining % 3600000) / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
+
+  return `${hours}h ${minutes}m ${seconds}s`;
 }
 
 function updateCountdown(){
- const remaining=newYearTarget-Date.now();
- const display=document.getElementById("countdown");
+  const remaining = newYearTarget - Date.now();
+  const display = document.getElementById("countdown");
 
- display.textContent=remaining<=0
-  ?"✨ HAPPY 2027, INDIA! ✨"
-  :"INDIA'S NEW YEAR: "+formatRemaining(remaining);
+  display.textContent = remaining <= 0
+    ? "✨ HAPPY 2027, INDIA! ✨"
+    : "INDIA'S NEW YEAR: " + formatRemaining(remaining);
 }
 
 updateCountdown();
-setInterval(updateCountdown,1000);
+setInterval(updateCountdown, 1000);
 
-let newYearInterval=null;
-let fireworksInterval=null;
-let finaleTimer=null;
-let noteTimer=null;
-let celebrationStarted=false;
+let newYearInterval = null;
+let fireworksInterval = null;
+let finaleTimer = null;
+let noteTimer = null;
+let celebrationStarted = false;
 
 function startNewYearShow(){
- clearTimeout(slideTimer);
- clearInterval(progressTimer);
+  presentationRunning = false;
+  clearInterval(presentationInterval);
 
- document.getElementById("presentation").classList.add("hidden");
+  document.getElementById("presentation").classList.add("hidden");
 
- const screen=document.getElementById("newYearShow");
- screen.classList.remove("hidden","close-moment");
+  const screen = document.getElementById("newYearShow");
 
- document.getElementById("watching").classList.remove("hidden");
- document.getElementById("celebration").classList.add("hidden");
- document.getElementById("finalNote").classList.remove("show");
- document.getElementById("fireworks").innerHTML="";
+  screen.classList.remove("hidden", "close-moment");
 
- celebrationStarted=false;
+  document.getElementById("watching").classList.remove("hidden");
+  document.getElementById("celebration").classList.add("hidden");
+  document.getElementById("finalNote").classList.remove("show");
+  document.getElementById("fireworks").innerHTML = "";
 
- clearInterval(newYearInterval);
- clearInterval(fireworksInterval);
- clearTimeout(finaleTimer);
- clearTimeout(noteTimer);
+  celebrationStarted = false;
 
- updateNewYearShow();
- newYearInterval=setInterval(updateNewYearShow,100);
+  clearInterval(newYearInterval);
+  clearInterval(fireworksInterval);
+  clearTimeout(finaleTimer);
+  clearTimeout(noteTimer);
+
+  updateNewYearShow();
+  newYearInterval = setInterval(updateNewYearShow, 250);
 }
 
 function updateNewYearShow(){
- const remaining=newYearTarget-Date.now();
- const display=document.getElementById("bigCountdown");
+  const remaining = newYearTarget - Date.now();
+  const display = document.getElementById("bigCountdown");
 
- if(remaining<=0){
-  if(!celebrationStarted){
-   celebrationStarted=true;
-   showFireworks();
+  if(remaining <= 0){
+    if(!celebrationStarted){
+      celebrationStarted = true;
+      showFireworks();
+    }
+    return;
   }
-  return;
- }
 
- display.textContent=remaining<=10000
-  ?Math.ceil(remaining/1000)
-  :formatRemaining(remaining);
+  display.textContent = remaining <= 10000
+    ? Math.ceil(remaining / 1000)
+    : formatRemaining(remaining);
 }
 
 function launchFirework(){
- const area=document.getElementById("fireworks");
- const colors=["#ff9acb","#ffe68a","#a8e8ff","#ffffff","#d8a5ff","#ff7777"];
- const x=10+Math.random()*80;
- const y=8+Math.random()*55;
- const color=colors[Math.floor(Math.random()*colors.length)];
+  const area = document.getElementById("fireworks");
 
- for(let i=0;i<34;i++){
-  const particle=document.createElement("div");
-  particle.className="particle";
+  const colors = [
+    "#ff9acb",
+    "#ffe68a",
+    "#a8e8ff",
+    "#ffffff",
+    "#d8a5ff",
+    "#ff7777"
+  ];
 
-  const angle=(Math.PI*2*i)/34;
-  const distance=45+Math.random()*105;
+  const x = 10 + Math.random() * 80;
+  const y = 8 + Math.random() * 55;
+  const color = colors[Math.floor(Math.random() * colors.length)];
 
-  particle.style.left=x+"%";
-  particle.style.top=y+"%";
-  particle.style.background=color;
-  particle.style.color=color;
-  particle.style.setProperty("--dx",Math.cos(angle)*distance+"px");
-  particle.style.setProperty("--dy",Math.sin(angle)*distance+"px");
+  for(let i = 0; i < 34; i++){
+    const particle = document.createElement("div");
 
-  area.appendChild(particle);
-  setTimeout(()=>particle.remove(),1800);
- }
+    particle.className = "particle";
+
+    const angle = (Math.PI * 2 * i) / 34;
+    const distance = 45 + Math.random() * 105;
+
+    particle.style.left = x + "%";
+    particle.style.top = y + "%";
+    particle.style.background = color;
+    particle.style.color = color;
+
+    particle.style.setProperty(
+      "--dx",
+      Math.cos(angle) * distance + "px"
+    );
+
+    particle.style.setProperty(
+      "--dy",
+      Math.sin(angle) * distance + "px"
+    );
+
+    area.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 1800);
+  }
 }
 
 function showFireworks(){
- clearInterval(newYearInterval);
+  clearInterval(newYearInterval);
 
- document.getElementById("watching").classList.add("hidden");
- document.getElementById("celebration").classList.remove("hidden");
+  document.getElementById("watching").classList.add("hidden");
+  document.getElementById("celebration").classList.remove("hidden");
 
- launchFirework();
- fireworksInterval=setInterval(launchFirework,450);
+  launchFirework();
+  fireworksInterval = setInterval(launchFirework, 450);
 
- // The illustrated couple move closer beneath the fireworks.
- finaleTimer=setTimeout(()=>{
-  document.getElementById("newYearShow").classList.add("close-moment");
- },4500);
+  finaleTimer = setTimeout(() => {
+    document.getElementById("newYearShow").classList.add("close-moment");
+  }, 4500);
 
- // The final message appears after the celebration begins.
- noteTimer=setTimeout(()=>{
-  document.getElementById("finalNote").classList.add("show");
- },8500);
+  noteTimer = setTimeout(() => {
+    document.getElementById("finalNote").classList.add("show");
+  }, 8500);
 
- setTimeout(()=>clearInterval(fireworksInterval),30000);
+  setTimeout(() => clearInterval(fireworksInterval), 30000);
 }
 
 // FLOATING HEARTS AND STARS
 function createHeart(){
- const heart=document.createElement("div");
- heart.className="floating";
- heart.textContent=Math.random()>.5?"♥":"♡";
- heart.style.left=Math.random()*100+"vw";
- heart.style.fontSize=(12+Math.random()*20)+"px";
- heart.style.animationDuration=(7+Math.random()*8)+"s";
+  const heart = document.createElement("div");
 
- document.body.appendChild(heart);
- setTimeout(()=>heart.remove(),16000);
+  heart.className = "floating";
+  heart.textContent = Math.random() > .5 ? "♥" : "♡";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (12 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (7 + Math.random() * 8) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 16000);
 }
 
-setInterval(createHeart,800);
+setInterval(createHeart, 800);
 
-for(let i=0;i<45;i++){
- const star=document.createElement("div");
- star.className="star";
- star.style.left=Math.random()*100+"vw";
- star.style.top=Math.random()*100+"vh";
- star.style.animationDelay=Math.random()*3+"s";
- document.body.appendChild(star);
+for(let i = 0; i < 45; i++){
+  const star = document.createElement("div");
+
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.animationDelay = Math.random() * 3 + "s";
+
+  document.body.appendChild(star);
 }
 </script>
-</body>
-</html>
