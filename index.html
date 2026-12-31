@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160b19">
+<title>For Lipi ❤️</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ min-height:100vh;
+ background:radial-gradient(ellipse at top,#57223f,#1a101e 55%,#09070d);
+ color:#fff;
+ font-family:Georgia,serif;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ overflow-x:hidden;
+ padding:25px;
+}
+
+.container{
+ width:100%;
+ max-width:700px;
+ padding:45px 22px;
+ position:relative;
+ z-index:2;
+}
+
+.tag{
+ color:#e7a8c5;
+ letter-spacing:5px;
+ text-transform:uppercase;
+ font:12px Arial,sans-serif;
+}
+
+.heart{
+ font-size:65px;
+ margin:28px 0;
+ animation:pulse 1.7s infinite;
+}
+
+h1{
+ color:#ffd5e7;
+ font-size:clamp(38px,9vw,68px);
+ margin-bottom:20px;
+ text-shadow:0 0 25px #ed8bb755;
+}
+
+.intro{
+ font-size:18px;
+ line-height:1.9;
+ color:#ead8e3;
+ max-width:530px;
+ margin:0 auto;
+}
+
+.year{
+ margin:35px 0 10px;
+ font-size:14px;
+ letter-spacing:7px;
+ color:#e6a5c2;
+}
+
+button{
+ margin-top:28px;
+ padding:16px 30px;
+ border:1px solid #f5b4d0;
+ border-radius:40px;
+ background:linear-gradient(135deg,#f4a8c6,#c86b96);
+ color:#301426;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+ transition:.3s;
+}
+
+button:hover{
+ transform:scale(1.06);
+ box-shadow:0 0 25px #f4a8c677;
+}
+
+#letter{
+ display:none;
+ margin:40px auto 0;
+ padding:30px 22px;
+ border:1px solid #b96b9166;
+ border-radius:20px;
+ background:#ffffff0b;
+ animation:appear 1.2s ease;
+}
+
+#letter h2{
+ color:#ffc5dc;
+ margin-bottom:22px;
+ font-size:27px;
+}
+
+#letter p{
+ color:#f0dce7;
+ font-size:17px;
+ line-height:2;
+ margin-bottom:18px;
+}
+
+.signature{
+ color:#ffb9d5!important;
+ font-size:21px!important;
+}
+
+footer{
+ margin-top:45px;
+ color:#b994a8;
+ font:12px Arial,sans-serif;
+ letter-spacing:2px;
+}
+
+.floating{
+ position:fixed;
+ bottom:-30px;
+ color:#f4a8c6;
+ opacity:.4;
+ pointer-events:none;
+ animation:floatUp linear infinite;
+}
+
+@keyframes pulse{
+ 50%{transform:scale(1.15)}
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes floatUp{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+ <div class="tag">A little surprise, just for you</div>
+
+ <div class="heart">❤️</div>
+
+ <h1>Happy New Year, Lipi!</h1>
+
+ <p class="intro">
+  Another year begins, and there's one person I wanted
+  to make this moment special for.
+ </p>
+
+ <div class="year">TWENTY TWENTY SEVEN</div>
+
+ <button onclick="openLetter()" id="openButton">
+  Open your surprise ❤️
+ </button>
+
+ <section id="letter">
+
+  <h2>To my favourite person...</h2>
+
+  <p>
+   If I could choose where to be when this new year begins,
+   I would choose to be beside you. But even with all these
+   miles between Kenya and India, you're someone who makes
+   my world feel a little more beautiful.
+  </p>
+
+  <p>
+   Thank you for the conversations, the memories, the smiles,
+   and every little moment we've shared. I hope this new year
+   brings you peace, happiness, success and everything your
+   heart has been wishing for.
+  </p>
+
+  <p>
+   Whatever 2027 brings, I hope we keep creating beautiful
+   memories together. Distance is only one part of our story,
+   not the whole story.
+  </p>
+
+  <p>
+   Here's to new beginnings, more laughter, and a year
+   filled with reasons to smile.
+  </p>
+
+  <p class="signature">
+   Happy New Year, Lipi. ❤️<br>
+   With love,<br>
+   Felix
+  </p>
+
+ </section>
+
+ <footer>
+  MADE WITH LOVE • KENYA TO INDIA 🌙
+ </footer>
+
+</main>
+
+<script>
+function openLetter(){
+ document.getElementById("letter").style.display="block";
+ document.getElementById("openButton").style.display="none";
+}
+
+function createHeart(){
+ const heart=document.createElement("div");
+ heart.className="floating";
+ heart.textContent="♥";
+ heart.style.left=Math.random()*100+"vw";
+ heart.style.fontSize=(12+Math.random()*18)+"px";
+ heart.style.animationDuration=(7+Math.random()*7)+"s";
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),15000);
+}
+
+setInterval(createHeart,900);
+</script>
+
+</body>
+</html>
