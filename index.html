@@ -9,7 +9,6 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 html{scroll-behavior:smooth}
 
 body{
@@ -50,16 +49,8 @@ h1{
  text-shadow:0 0 25px #ed8bb755;
 }
 
-h2{
- color:#ffc5dc;
- font-size:29px;
- margin-bottom:20px;
-}
-
-h3{
- color:#ffc5dc;
- margin-bottom:12px;
-}
+h2{color:#ffc5dc;font-size:29px;margin-bottom:20px}
+h3{color:#ffc5dc;margin-bottom:12px}
 
 p{
  color:#ead8e3;
@@ -87,7 +78,6 @@ button:hover{
 }
 
 .hidden{display:none!important}
-
 section{margin-bottom:45px}
 
 .panel{
@@ -114,15 +104,8 @@ section{margin-bottom:45px}
  background:linear-gradient(145deg,#ffffff12,#ffffff04);
 }
 
-.reason .emoji{
- font-size:30px;
- margin-bottom:12px;
-}
-
-.reason p{
- font-size:15px;
- margin:0;
-}
+.reason .emoji{font-size:30px;margin-bottom:12px}
+.reason p{font-size:15px;margin:0}
 
 .promise{
  text-align:left;
@@ -133,29 +116,10 @@ section{margin-bottom:45px}
 }
 
 .promise:last-child{border:0}
-
-.secret{
- border:1px dashed #f5b4d0;
- background:#f4a8c60c;
-}
-
-.signature{
- color:#ffb9d5!important;
- font-size:21px!important;
-}
-
-.small{
- color:#bd9aaf;
- font:12px Arial,sans-serif;
- letter-spacing:2px;
-}
-
-.countdown{
- color:#ffc5dc;
- font:14px Arial,sans-serif;
- letter-spacing:2px;
- margin:20px 0;
-}
+.secret{border:1px dashed #f5b4d0;background:#f4a8c60c}
+.signature{color:#ffb9d5!important;font-size:21px!important}
+.small{color:#bd9aaf;font:12px Arial,sans-serif;letter-spacing:2px}
+.countdown{color:#ffc5dc;font:14px Arial,sans-serif;letter-spacing:2px;margin:20px 0}
 
 footer{
  padding:30px 10px;
@@ -185,22 +149,102 @@ footer{
  pointer-events:none;
 }
 
-@keyframes pulse{
- 50%{transform:scale(1.15)}
-}
-
+@keyframes pulse{50%{transform:scale(1.15)}}
 @keyframes appear{
  from{opacity:0;transform:translateY(22px)}
  to{opacity:1;transform:translateY(0)}
 }
-
 @keyframes floatUp{
  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
 }
-
 @keyframes twinkle{
  from{opacity:.2}
  to{opacity:1}
+}
+
+/* MIDNIGHT CELEBRATION */
+
+#newYearShow{
+ position:fixed;
+ inset:0;
+ z-index:1000;
+ background:radial-gradient(ellipse at center,#321b45,#090610 75%);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ overflow:hidden;
+}
+
+#newYearShow.hidden{display:none!important}
+
+#watching,#celebration{
+ width:100%;
+ max-width:750px;
+ position:relative;
+ z-index:3;
+ animation:appear 1s ease;
+}
+
+.watch-icons{
+ font-size:75px;
+ margin:35px 0;
+ animation:pulse 2s infinite;
+}
+
+#bigCountdown{
+ font-size:clamp(38px,13vw,100px);
+ color:#ffd5e7;
+ margin:30px 0;
+ text-shadow:0 0 35px #ff80bb;
+ font-weight:bold;
+ font-variant-numeric:tabular-nums;
+}
+
+#celebration h1{
+ font-size:clamp(30px,8vw,65px);
+ animation:appear 2s ease;
+}
+
+.year-reveal{
+ font-size:clamp(95px,25vw,190px);
+ font-weight:bold;
+ color:#ffe1ee;
+ text-shadow:0 0 20px #ff66b3,0 0 65px #ff168b;
+ animation:yearPop 1.5s ease both;
+}
+
+#fireworks{
+ position:absolute;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:-1;
+}
+
+.particle{
+ position:absolute;
+ width:5px;
+ height:5px;
+ border-radius:50%;
+ animation:explode 1.7s ease-out forwards;
+ box-shadow:0 0 10px currentColor;
+}
+
+@keyframes yearPop{
+ from{transform:scale(.1);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+
+@keyframes explode{
+ 0%{
+  transform:translate(0,0) scale(1);
+  opacity:1;
+ }
+ 100%{
+  transform:translate(var(--dx),var(--dy)) scale(.1);
+  opacity:0;
+ }
 }
 
 @media(max-width:500px){
@@ -296,7 +340,6 @@ footer{
  <p>There are countless reasons, but here are ten.</p>
 
  <div class="grid">
-
   <div class="reason">
    <div class="emoji">✨</div>
    <h3>Your beauty</h3>
@@ -356,7 +399,6 @@ footer{
    <h3>Simply being YOU</h3>
    <p>Because the best thing about you is that you are yourself.</p>
   </div>
-
  </div>
 </section>
 
@@ -378,7 +420,6 @@ footer{
  <div class="tag">One last little surprise</div>
  <div class="heart">💌</div>
  <h2>A Secret Message For You</h2>
-
  <p>There is something else I want you to read...</p>
 
  <button onclick="openSecret()" id="secretButton">
@@ -401,17 +442,14 @@ footer{
    that you are appreciated, valued and never forgotten.
   </p>
 
-  <p class="signature">
-   You are my favourite notification. ❤️
-  </p>
+  <p class="signature">You are my favourite notification. ❤️</p>
  </div>
 </section>
 
-<!-- FINAL SCREEN -->
+<!-- FINAL MESSAGE -->
 <section class="panel">
  <div class="tag">From one country to another</div>
  <div class="heart">🌍❤️</div>
-
  <h2>Kenya to India</h2>
 
  <p>
@@ -420,7 +458,7 @@ footer{
   One beautiful story still being written.
  </p>
 
- <h1>Here's to us, Lipi! 🥂</h1>
+ <h1>Here's to us, Lipi! ❤️</h1>
 
  <p>
   May 2027 give us more reasons to smile,
@@ -431,8 +469,22 @@ footer{
   Forever cheering for you,<br>
   Felix ❤️
  </p>
-
  <p class="small">JANUARY 1, 2027</p>
+</section>
+
+<!-- MIDNIGHT INVITATION -->
+<section class="panel">
+ <div class="tag">One moment. Two countries. One new year.</div>
+ <div class="heart">🌌</div>
+ <h2>Let's Welcome 2027 Together</h2>
+ <p>
+  Wherever we are tonight, let's look at the same countdown
+  and welcome a new beginning together.
+ </p>
+ <p class="signature">Lipi 🇮🇳 & Felix 🇰🇪</p>
+ <button onclick="startNewYearShow()">
+  Watch 2027 arrive with me ❤️
+ </button>
 </section>
 
 </div>
@@ -442,6 +494,35 @@ footer{
 </footer>
 
 </main>
+
+<!-- FULL SCREEN NEW YEAR SHOW -->
+<div id="newYearShow" class="hidden">
+
+ <div id="watching">
+  <div class="tag">KENYA 🇰🇪 · INDIA 🇮🇳</div>
+  <div class="watch-icons">🌙 ✨ 🌌</div>
+  <h2>Under the same sky...</h2>
+  <p>
+   Lipi and Felix are watching the same stars.<br>
+   A new chapter is almost here.
+  </p>
+
+  <div id="bigCountdown">Loading...</div>
+  <p class="small">INDIAN MIDNIGHT • JANUARY 1, 2027</p>
+ </div>
+
+ <div id="celebration" class="hidden">
+  <div id="fireworks"></div>
+  <div class="year-reveal">2027</div>
+  <h1>HAPPY NEW YEAR, HONEY! ❤️</h1>
+  <p>Kenya to India, with love.</p>
+  <p class="signature">
+   Here's to another beautiful chapter. ❤️
+  </p>
+  <div class="watch-icons">🎆 💗 🎆</div>
+ </div>
+
+</div>
 
 <script>
 function reveal(){
@@ -461,19 +542,22 @@ function openSecret(){
  document.getElementById("secretButton").classList.add("hidden");
 }
 
+// Midnight is 00:00 in India (UTC+5:30).
+// Equivalent UTC timestamp: December 31, 2026, 18:30.
+const newYearTarget=Date.UTC(2026,11,31,18,30,0);
+
 function updateCountdown(){
- const target=new Date("2026-12-31T18:30:00Z").getTime();
- const distance=target-Date.now();
+ const remaining=newYearTarget-Date.now();
  const display=document.getElementById("countdown");
 
- if(distance<=0){
+ if(remaining<=0){
   display.textContent="✨ HAPPY 2027, INDIA! ✨";
   return;
  }
 
- const hours=Math.floor(distance/3600000);
- const minutes=Math.floor((distance%3600000)/60000);
- const seconds=Math.floor((distance%60000)/1000);
+ const hours=Math.floor(remaining/3600000);
+ const minutes=Math.floor((remaining%3600000)/60000);
+ const seconds=Math.floor((remaining%60000)/1000);
 
  display.textContent=
   `INDIA'S NEW YEAR: ${hours}h ${minutes}m ${seconds}s`;
@@ -481,6 +565,97 @@ function updateCountdown(){
 
 updateCountdown();
 setInterval(updateCountdown,1000);
+
+// Midnight show
+let newYearInterval=null;
+let celebrationStarted=false;
+let fireworksInterval=null;
+
+function startNewYearShow(){
+ const screen=document.getElementById("newYearShow");
+
+ screen.classList.remove("hidden");
+ document.getElementById("watching").classList.remove("hidden");
+ document.getElementById("celebration").classList.add("hidden");
+
+ celebrationStarted=false;
+
+ if(newYearInterval) clearInterval(newYearInterval);
+ if(fireworksInterval) clearInterval(fireworksInterval);
+
+ updateNewYearShow();
+ newYearInterval=setInterval(updateNewYearShow,100);
+}
+
+function updateNewYearShow(){
+ const remaining=newYearTarget-Date.now();
+ const display=document.getElementById("bigCountdown");
+
+ if(remaining<=0){
+  if(!celebrationStarted){
+   celebrationStarted=true;
+   showFireworks();
+  }
+  return;
+ }
+
+ if(remaining<=10000){
+  display.textContent=Math.ceil(remaining/1000);
+ }else{
+  const hours=Math.floor(remaining/3600000);
+  const minutes=Math.floor((remaining%3600000)/60000);
+  const seconds=Math.floor((remaining%60000)/1000);
+
+  display.textContent=
+   `${hours}h ${minutes}m ${seconds}s`;
+ }
+}
+
+// Firework particle animation
+function launchFirework(){
+ const area=document.getElementById("fireworks");
+ const colors=[
+  "#ff9acb","#ffe68a","#a8e8ff",
+  "#ffffff","#d8a5ff","#ff7777"
+ ];
+
+ const x=10+Math.random()*80;
+ const y=12+Math.random()*65;
+ const color=colors[Math.floor(Math.random()*colors.length)];
+
+ for(let i=0;i<30;i++){
+  const particle=document.createElement("div");
+  particle.className="particle";
+
+  const angle=(Math.PI*2*i)/30;
+  const distance=45+Math.random()*95;
+
+  particle.style.left=x+"%";
+  particle.style.top=y+"%";
+  particle.style.background=color;
+  particle.style.color=color;
+  particle.style.setProperty("--dx",Math.cos(angle)*distance+"px");
+  particle.style.setProperty("--dy",Math.sin(angle)*distance+"px");
+
+  area.appendChild(particle);
+  setTimeout(()=>particle.remove(),1800);
+ }
+}
+
+function showFireworks(){
+ clearInterval(newYearInterval);
+
+ document.getElementById("watching").classList.add("hidden");
+ document.getElementById("celebration").classList.remove("hidden");
+
+ launchFirework();
+ fireworksInterval=setInterval(launchFirework,450);
+
+ // Keep the celebration going for 20 seconds.
+ setTimeout(()=>{
+  clearInterval(fireworksInterval);
+ },20000);
+}
 
 // Floating hearts
 function createHeart(){
@@ -490,13 +665,14 @@ function createHeart(){
  heart.style.left=Math.random()*100+"vw";
  heart.style.fontSize=(12+Math.random()*20)+"px";
  heart.style.animationDuration=(7+Math.random()*8)+"s";
+
  document.body.appendChild(heart);
  setTimeout(()=>heart.remove(),16000);
 }
 
 setInterval(createHeart,800);
 
-// Stars
+// Twinkling stars
 for(let i=0;i<45;i++){
  const star=document.createElement("div");
  star.className="star";
