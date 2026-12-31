@@ -9,129 +9,503 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
 body{
+ background:radial-gradient(ellipse at top,#54203f,#1b1020 55%,#09070d);
+ color:#fff;
+ font-family:Georgia,serif;
+ text-align:center;
  min-height:100vh;
- background:radial-gradient(ellipse at top,#55213e,#1a101e 55%,#09070d);
- color:white;font-family:Georgia,serif;
- display:flex;align-items:center;justify-content:center;
- text-align:center;overflow-x:hidden;padding:25px;
+ overflow-x:hidden;
 }
-.container{width:100%;max-width:700px;padding:40px 18px;position:relative;z-index:2}
-.tag{color:#e7a8c5;letter-spacing:4px;text-transform:uppercase;font:11px Arial}
-.heart{font-size:65px;margin:25px 0;animation:pulse 1.7s infinite}
-h1{color:#ffd5e7;font-size:clamp(35px,9vw,65px);margin:20px 0;text-shadow:0 0 25px #ed8bb755}
-p{font-size:17px;line-height:1.9;color:#ead8e3}
+
+.container{
+ width:100%;
+ max-width:850px;
+ margin:auto;
+ padding:45px 20px;
+ position:relative;
+ z-index:2;
+}
+
+.tag{
+ color:#e7a8c5;
+ letter-spacing:4px;
+ text-transform:uppercase;
+ font:11px Arial,sans-serif;
+}
+
+.heart{
+ font-size:65px;
+ margin:25px 0;
+ animation:pulse 1.7s infinite;
+}
+
+h1{
+ color:#ffd5e7;
+ font-size:clamp(36px,8vw,65px);
+ margin:20px 0;
+ text-shadow:0 0 25px #ed8bb755;
+}
+
+h2{
+ color:#ffc5dc;
+ font-size:29px;
+ margin-bottom:20px;
+}
+
+h3{
+ color:#ffc5dc;
+ margin-bottom:12px;
+}
+
+p{
+ color:#ead8e3;
+ font-size:17px;
+ line-height:1.9;
+ margin-bottom:18px;
+}
+
 button{
- margin-top:28px;padding:15px 27px;border:1px solid #f5b4d0;
- border-radius:40px;background:linear-gradient(135deg,#f4a8c6,#c86b96);
- color:#301426;font-size:15px;font-weight:bold;cursor:pointer;
+ margin:18px 8px;
+ padding:15px 27px;
+ border:1px solid #f5b4d0;
+ border-radius:40px;
+ background:linear-gradient(135deg,#f4a8c6,#c86b96);
+ color:#301426;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+ transition:.3s;
 }
-button:hover{transform:scale(1.05)}
-.hidden{display:none}
+
+button:hover{
+ transform:scale(1.05);
+ box-shadow:0 0 25px #f4a8c677;
+}
+
+.hidden{display:none!important}
+
+section{margin-bottom:45px}
+
 .panel{
- margin:30px auto 0;padding:28px 20px;
- border:1px solid #b96b9166;border-radius:20px;
- background:#ffffff0b;animation:appear 1s ease;
+ margin:25px auto;
+ padding:30px 22px;
+ border:1px solid #b96b9166;
+ border-radius:20px;
+ background:#ffffff0b;
+ box-shadow:0 10px 35px #00000022;
+ animation:appear 1s ease;
 }
-.panel h2{color:#ffc5dc;margin-bottom:20px;font-size:27px}
-.panel p{margin-bottom:17px}
-.signature{color:#ffb9d5!important;font-size:21px}
-.countdown{margin-top:25px;color:#ffc5dc;font:14px Arial;letter-spacing:2px}
-footer{margin-top:40px;color:#b994a8;font:11px Arial;letter-spacing:2px}
-.floating{position:fixed;bottom:-30px;color:#f4a8c6;opacity:.4;pointer-events:none;animation:floatUp linear infinite}
-@keyframes pulse{50%{transform:scale(1.15)}}
-@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@keyframes floatUp{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+ margin-top:25px;
+}
+
+.reason{
+ padding:22px 16px;
+ border:1px solid #d78bac44;
+ border-radius:16px;
+ background:linear-gradient(145deg,#ffffff12,#ffffff04);
+}
+
+.reason .emoji{
+ font-size:30px;
+ margin-bottom:12px;
+}
+
+.reason p{
+ font-size:15px;
+ margin:0;
+}
+
+.promise{
+ text-align:left;
+ padding:15px 10px;
+ border-bottom:1px solid #d78bac33;
+ color:#f0dce7;
+ line-height:1.8;
+}
+
+.promise:last-child{border:0}
+
+.secret{
+ border:1px dashed #f5b4d0;
+ background:#f4a8c60c;
+}
+
+.signature{
+ color:#ffb9d5!important;
+ font-size:21px!important;
+}
+
+.small{
+ color:#bd9aaf;
+ font:12px Arial,sans-serif;
+ letter-spacing:2px;
+}
+
+.countdown{
+ color:#ffc5dc;
+ font:14px Arial,sans-serif;
+ letter-spacing:2px;
+ margin:20px 0;
+}
+
+footer{
+ padding:30px 10px;
+ color:#b994a8;
+ font:11px Arial,sans-serif;
+ letter-spacing:2px;
+}
+
+.floating{
+ position:fixed;
+ bottom:-35px;
+ color:#f4a8c6;
+ opacity:.4;
+ pointer-events:none;
+ animation:floatUp linear infinite;
+ z-index:1;
+}
+
+.star{
+ position:fixed;
+ width:3px;
+ height:3px;
+ border-radius:50%;
+ background:#fff1fa;
+ box-shadow:0 0 8px #ffd5e7;
+ animation:twinkle 2s infinite alternate;
+ pointer-events:none;
+}
+
+@keyframes pulse{
+ 50%{transform:scale(1.15)}
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(22px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes floatUp{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+@keyframes twinkle{
+ from{opacity:.2}
+ to{opacity:1}
+}
+
+@media(max-width:500px){
+ .container{padding:35px 15px}
+ .panel{padding:24px 16px}
+ p{font-size:16px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  scroll-behavior:auto!important;
+ }
+}
 </style>
 </head>
 
 <body>
+
 <main class="container">
 
-<div class="tag">A little mystery from across the miles</div>
-<div class="heart">❤️</div>
-
+<!-- OPENING -->
 <section id="stage1">
-<h1>Hey, you...</h1>
-<p>Someone in Kenya has a little message for you.<br>
-Someone who wanted to make your New Year special.</p>
-<button onclick="reveal()">Find out who ❤️</button>
+ <div class="tag">A little mystery from across the miles</div>
+ <div class="heart">❤️</div>
+ <h1>Hey, you...</h1>
+ <p>
+  Someone in Kenya has a little message for you.<br>
+  Someone who wanted to make your New Year special.
+ </p>
+ <button onclick="reveal()">Find out who ❤️</button>
 </section>
 
+<!-- REVEAL -->
 <section id="stage2" class="hidden">
-<h1>It's Felix! ❤️</h1>
-<p>Yes, honey. It's me.</p>
-<p>Even though Kenya and India are miles apart,<br>
-I wanted to be part of your first moments of 2027.</p>
-<button onclick="openLetter()">Open your surprise 💌</button>
+ <div class="tag">Your mystery person is...</div>
+ <div class="heart">💗</div>
+ <h1>It's Felix!</h1>
+ <p>
+  Yes, honey. It's me.<br>
+  I may not be beside you tonight, but I wanted to make sure you had something special from me.
+ </p>
+ <button onclick="openSurprise()">Open your surprise 💌</button>
 </section>
 
-<section id="stage3" class="hidden">
-<h1>Happy New Year, Lipi!</h1>
-<p>To my favourite person in the world.</p>
-<div class="countdown" id="countdown"></div>
+<!-- MAIN SURPRISE -->
+<div id="mainContent" class="hidden">
 
-<div class="panel">
-<h2>My dearest Lipi ❤️</h2>
+<section>
+ <div class="tag">A new chapter begins</div>
+ <div class="heart">❤️</div>
+ <h1>Happy New Year, Lipi!</h1>
+ <p>
+  To my favourite person.<br>
+  A little piece of my heart, travelling from Kenya to India.
+ </p>
+ <div class="countdown" id="countdown"></div>
+</section>
 
-<p>Honey, I wish you could see yourself through my eyes for just a moment. Your beauty catches my attention, but your personality is what makes you so special to me.</p>
+<!-- MAIN LETTER -->
+<section class="panel">
+ <h2>My dearest Lipi 💌</h2>
 
-<p>It's the little things about you, the way you talk, the way you make ordinary moments memorable, and simply the fact that you're you. I wouldn't want you to be anyone else.</p>
+ <p>
+  Honey, I wish you could see yourself through my eyes for just a moment.
+  Your beauty catches my attention, but your personality is what makes you so special to me.
+ </p>
 
-<p>If I could choose where to be when this new year begins, I would choose to be beside you. But even with all these miles between Kenya and India, you make my world feel a little more beautiful.</p>
+ <p>
+  It's the little things about you, the way you talk, the way you make ordinary moments memorable,
+  and simply the fact that you're you. I wouldn't want you to be anyone else.
+ </p>
 
-<p>Thank you for every conversation, every smile and every moment we've shared. I hope 2027 brings you happiness, peace, success and everything your heart wishes for.</p>
+ <p>
+  If I could choose where to be when this new year begins,
+  I would choose to be beside you.
+  But even with all these miles between Kenya and India,
+  you remain someone incredibly special in my life.
+ </p>
 
-<p>Here's to more laughter, more memories and more beautiful moments together.</p>
+ <p>
+  Thank you for every conversation, every smile and every moment we've shared.
+  I hope 2027 brings you happiness, peace, success and everything your heart wishes for.
+ </p>
 
-<p class="signature">Happy New Year, honey. ❤️<br>
-With love,<br>Felix</p>
+ <p class="signature">Happy New Year, honey. ❤️<br>Love, Felix</p>
+</section>
+
+<!-- TEN THINGS -->
+<section>
+ <div class="tag">A little list from my heart</div>
+ <h2>10 Things I Adore About You ❤️</h2>
+ <p>There are countless reasons, but here are ten.</p>
+
+ <div class="grid">
+
+  <div class="reason">
+   <div class="emoji">✨</div>
+   <h3>Your beauty</h3>
+   <p>You have a way of catching my attention without even trying.</p>
+  </div>
+
+  <div class="reason">
+   <div class="emoji">🌷</div>
+   <h3>Your personality</h3>
+   <p>The person you are makes you even more special.</p>
+  </div>
+
+  <div class="reason">
+   <div class="emoji">😊</div>
+   <h3>Your smile</h3>
+   <p>One of those little things that can brighten an ordinary day.</p>
+  </div>
+
+  <div class="reason">
+   <div class="emoji">💬</div>
+   <h3>Our conversations</h3>
+   <p>I love the moments we spend talking, even about the smallest things.</p>
+  </div>
+
+  <div class="reason">
+   <div class="emoji">🦋</div>
+   <h3>Your uniqueness</h3>
+   <p>There is nobody else quite like you.</p>
+  </div>
+
+  <div class="reason">
+   <div class="emoji">💗</div>
+   <h3>Your little ways</h3>
+   <p>Even the little things you do can make a moment memorable.</p>
+  </div>
+
+  <div class="reason">
+   <div class="emoji">🌙</div>
+   <h3>Your presence</h3>
+   <p>Even from far away, you make my days feel more meaningful.</p>
+  </div>
+
+  <div class="reason">
+   <div class="emoji">🌹</div>
+   <h3>Your kindness</h3>
+   <p>I appreciate the warmth and care you bring into my life.</p>
+  </div>
+
+  <div class="reason">
+   <div class="emoji">🥰</div>
+   <h3>The way you make me feel</h3>
+   <p>Some conversations stay with me long after they end.</p>
+  </div>
+
+  <div class="reason">
+   <div class="emoji">❤️</div>
+   <h3>Simply being YOU</h3>
+   <p>Because the best thing about you is that you are yourself.</p>
+  </div>
+
+ </div>
+</section>
+
+<!-- PROMISES -->
+<section class="panel">
+ <div class="tag">A little something for 2027</div>
+ <h2>My Promises to You 🤍</h2>
+
+ <div class="promise">❤️ I promise to keep making time for our conversations.</div>
+ <div class="promise">🌷 I promise to listen and make an effort to understand you.</div>
+ <div class="promise">✨ I promise to celebrate your achievements and encourage your dreams.</div>
+ <div class="promise">💌 I promise to be honest with you, even when conversations are difficult.</div>
+ <div class="promise">🌙 I promise to keep creating beautiful memories with you.</div>
+ <div class="promise">🥰 I promise never to take the little moments we share for granted.</div>
+</section>
+
+<!-- SECRET LETTER -->
+<section class="panel secret">
+ <div class="tag">One last little surprise</div>
+ <div class="heart">💌</div>
+ <h2>A Secret Message For You</h2>
+
+ <p>There is something else I want you to read...</p>
+
+ <button onclick="openSecret()" id="secretButton">
+  Tap to unlock your secret ❤️
+ </button>
+
+ <div id="secretMessage" class="hidden">
+  <p>
+   If someone asked me what I would change about our story,
+   I would say I wish the distance were smaller.
+  </p>
+
+  <p>
+   I wish I could share more ordinary moments with you,
+   laugh with you in person and make memories beyond a screen.
+  </p>
+
+  <p>
+   But until those moments come, I hope you always know
+   that you are appreciated, valued and never forgotten.
+  </p>
+
+  <p class="signature">
+   You are my favourite notification. ❤️
+  </p>
+ </div>
+</section>
+
+<!-- FINAL SCREEN -->
+<section class="panel">
+ <div class="tag">From one country to another</div>
+ <div class="heart">🌍❤️</div>
+
+ <h2>Kenya to India</h2>
+
+ <p>
+  Different countries.<br>
+  Different time zones.<br>
+  One beautiful story still being written.
+ </p>
+
+ <h1>Here's to us, Lipi! 🥂</h1>
+
+ <p>
+  May 2027 give us more reasons to smile,
+  more memories to make and more beautiful moments to look forward to.
+ </p>
+
+ <p class="signature">
+  Forever cheering for you,<br>
+  Felix ❤️
+ </p>
+
+ <p class="small">JANUARY 1, 2027</p>
+</section>
+
 </div>
-</section>
 
-<footer>MADE WITH LOVE • KENYA 🇰🇪 TO INDIA 🇮🇳</footer>
+<footer>
+ MADE WITH LOVE • KENYA 🇰🇪 TO INDIA 🇮🇳
+</footer>
+
 </main>
 
 <script>
 function reveal(){
  document.getElementById("stage1").classList.add("hidden");
  document.getElementById("stage2").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-function openLetter(){
+
+function openSurprise(){
  document.getElementById("stage2").classList.add("hidden");
- document.getElementById("stage3").classList.remove("hidden");
+ document.getElementById("mainContent").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openSecret(){
+ document.getElementById("secretMessage").classList.remove("hidden");
+ document.getElementById("secretButton").classList.add("hidden");
 }
 
 function updateCountdown(){
  const target=new Date("2026-12-31T18:30:00Z").getTime();
- const now=Date.now();
- const distance=target-now;
+ const distance=target-Date.now();
  const display=document.getElementById("countdown");
 
  if(distance<=0){
-  display.textContent="✨ IT'S 2027 IN INDIA! ✨";
+  display.textContent="✨ HAPPY 2027, INDIA! ✨";
   return;
  }
- const days=Math.floor(distance/86400000);
- const hours=Math.floor(distance%86400000/3600000);
- const minutes=Math.floor(distance%3600000/60000);
- const seconds=Math.floor(distance%60000/1000);
- display.textContent=`INDIA COUNTDOWN: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+ const hours=Math.floor(distance/3600000);
+ const minutes=Math.floor((distance%3600000)/60000);
+ const seconds=Math.floor((distance%60000)/1000);
+
+ display.textContent=
+  `INDIA'S NEW YEAR: ${hours}h ${minutes}m ${seconds}s`;
 }
+
 updateCountdown();
 setInterval(updateCountdown,1000);
 
+// Floating hearts
 function createHeart(){
  const heart=document.createElement("div");
  heart.className="floating";
- heart.textContent="♥";
+ heart.textContent=Math.random()>.5?"♥":"♡";
  heart.style.left=Math.random()*100+"vw";
- heart.style.fontSize=(12+Math.random()*18)+"px";
- heart.style.animationDuration=(7+Math.random()*7)+"s";
+ heart.style.fontSize=(12+Math.random()*20)+"px";
+ heart.style.animationDuration=(7+Math.random()*8)+"s";
  document.body.appendChild(heart);
- setTimeout(()=>heart.remove(),15000);
+ setTimeout(()=>heart.remove(),16000);
 }
-setInterval(createHeart,900);
+
+setInterval(createHeart,800);
+
+// Stars
+for(let i=0;i<45;i++){
+ const star=document.createElement("div");
+ star.className="star";
+ star.style.left=Math.random()*100+"vw";
+ star.style.top=Math.random()*100+"vh";
+ star.style.animationDelay=Math.random()*3+"s";
+ document.body.appendChild(star);
+}
 </script>
+
 </body>
 </html>
