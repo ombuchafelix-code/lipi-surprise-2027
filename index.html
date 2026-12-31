@@ -27,8 +27,9 @@ p{font-size:clamp(16px,3.5vw,20px);line-height:1.8;color:#f4e5ee}
 button{
  border:0;border-radius:30px;padding:15px 27px;
  background:linear-gradient(135deg,#f3b3d2,#c56a9b);
- color:#24101e;font-weight:bold;font-size:16px
+ color:#24101e;font-weight:bold;font-size:16px;cursor:pointer
 }
+
 #presentation{
  position:fixed;inset:0;z-index:5;
  background:radial-gradient(ellipse at top,#39203f,#100914 75%);
@@ -39,7 +40,7 @@ button{
  position:absolute;top:0;left:0;width:100%;height:4px;
  background:#ffffff18
 }
-#progressBar{height:100%;width:0;background:#f3a5cb}
+#progressBar{height:100%;width:0;background:#f3a5cb;transition:width .5s}
 #slideArea{
  width:100%;max-width:760px;max-height:85vh;
  overflow-y:auto;text-align:center
@@ -60,22 +61,22 @@ button{
 }
 .number{font-size:13px;letter-spacing:3px;color:#f4a5cb}
 
-/* NEW YEAR CELEBRATION */
+/* NEW YEAR SCENE */
 #newYearShow{
  position:fixed;inset:0;z-index:10;
- background:linear-gradient(#100914,#25152f 65%,#100914);
- overflow:hidden;text-align:center;
  display:flex;align-items:center;justify-content:center;
- flex-direction:column;padding:18px
+ flex-direction:column;text-align:center;padding:18px;
+ background:linear-gradient(#100914,#25152f 65%,#100914);
+ overflow:hidden
 }
 #fireworks{
- position:absolute;inset:0;width:100%;height:100%;z-index:1;
- pointer-events:none
+ position:absolute;inset:0;width:100%;height:100%;
+ z-index:1;pointer-events:none
 }
-#countdownContent,#celebration,#coupleScene{
- position:relative;z-index:2
+#countdownContent{
+ position:relative;z-index:3;
+ width:100%;margin-top:5vh
 }
-#countdownContent{margin-bottom:auto;margin-top:8vh}
 #bigCountdown{
  font-size:clamp(34px,9vw,65px);
  font-weight:bold;color:#ffd0e5;
@@ -83,33 +84,85 @@ button{
 }
 #coupleScene{
  position:absolute;bottom:0;left:0;width:100%;
- height:min(42vh,300px);z-index:2;
- pointer-events:none
+ height:min(42vh,310px);z-index:2;pointer-events:none
 }
 #coupleScene svg{width:100%;height:100%}
 #celebration{
- display:none;width:100%;max-width:800px;
- margin:auto;animation:celebrateIn 1.2s ease;
- padding:20px 12px
+ display:none;position:relative;z-index:4;
+ width:100%;max-width:800px;margin:auto;
+ padding:15px 12px;animation:appear 1.2s ease
 }
-@keyframes celebrateIn{
- from{opacity:0;transform:scale(.8)}
- to{opacity:1;transform:scale(1)}
-}
+#celebration p{max-width:650px;margin:12px auto}
 #happy2027{
- font-size:clamp(45px,11vw,85px);
- color:#fff1fa;text-shadow:0 0 15px #ff6cba,0 0 40px #ff4ba8;
+ font-size:clamp(46px,11vw,88px);
+ color:#fff1fa;
+ text-shadow:0 0 15px #ff6cba,0 0 40px #ff4ba8;
  animation:pulse 1.5s infinite alternate
 }
 #honeyMessage{
- display:none;font-size:clamp(32px,8vw,65px);
+ display:none;font-size:clamp(30px,8vw,65px);
  color:#ffd1e6;text-shadow:0 0 25px #ff4ba8;
- animation:celebrateIn 1.2s ease
+ animation:appear 1.2s ease;margin:15px 0
 }
 @keyframes pulse{
  from{text-shadow:0 0 15px #ff6cba}
  to{text-shadow:0 0 35px #ff6cba,0 0 65px #ff4ba8}
 }
-#celebration p{max-width:650px;margin:12px auto}
 .heart{
- position:fixed;bottom:-30px;color:#ff9ac
+ position:fixed;bottom:-30px;color:#ff9ac7;
+ opacity:.6;animation:floatUp linear forwards;pointer-events:none
+}
+@keyframes floatUp{
+ to{transform:translateY(-110vh);opacity:0}
+}
+@media(max-width:600px){
+ #presentation{padding:25px 17px}
+ .slide{gap:15px}
+ .card{font-size:15px;padding:13px}
+ #countdownContent{margin-top:3vh}
+ #coupleScene{height:34vh}
+ #celebration{padding:10px}
+}
+</style>
+</head>
+
+<body>
+
+<section id="stage1" class="center">
+ <p class="small">A LITTLE MYSTERY FROM ACROSS THE MILES...</p>
+ <h1 class="glow">Hey, you... ❤️</h1>
+ <p>Someone has prepared something special for you.</p>
+ <button onclick="reveal()">Find out who ❤️</button>
+</section>
+
+<section id="stage2" class="center hidden">
+ <p class="small">SURPRISE!</p>
+ <h1 class="glow">It's Felix! ❤️</h1>
+ <p>And this little surprise is made especially for you, Lipi.</p>
+ <button onclick="openSurprise()">Open your surprise 💌</button>
+</section>
+
+<section id="presentation" class="hidden">
+ <div id="progressTrack"><div id="progressBar"></div></div>
+ <div id="slideArea"></div>
+</section>
+
+<section id="newYearShow" class="hidden">
+
+ <canvas id="fireworks"></canvas>
+
+ <div id="countdownContent">
+  <p class="small">KENYA 🇰🇪 ♡ INDIA 🇮🇳</p>
+  <h2 class="glow">One more year, together in spirit...</h2>
+  <p>Even across the miles, we're watching the same new year arrive.</p>
+  <p class="small">COUNTING DOWN TO 2027</p>
+  <div id="bigCountdown">Loading...</div>
+  <p class="small">Make a wish, Lipi. ✨</p>
+ </div>
+
+ <!-- TWO FIGURES WATCHING FROM BEHIND -->
+ <div id="coupleScene">
+  <svg viewBox="0 0 440 260" preserveAspectRatio="xMidYMax meet">
+   <defs>
+    <linearGradient id="ground" x2="0" y2="1">
+     <stop
